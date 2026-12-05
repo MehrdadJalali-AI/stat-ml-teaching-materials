@@ -1,66 +1,51 @@
-# Statistics and Machine Learning
+# Statistics and Machine Learning — Course Notebooks
 
-A clean academic repository for the **Statistics and Machine Learning** course.
+The code that goes with the **practical slides** of the course. Every notebook opens directly in **Google Colab** — no installation needed. The data is loaded automatically from the [`Datasets/`](Datasets/) folder.
 
-## Interactive study guides
+Each chapter has two theory sessions (S1–S2, slides on Moodle) and two practical sessions (S3–S4): **lecturer demo → Your turn → group lab → upload on Moodle**.
 
-Open these in your browser. Each page explains the chapter's concepts with worked examples, simulations you can play with, links to the course notebooks and a self-check quiz.
+## Chapter 1 · Statistical Foundations & Inference
 
-| Chapter | Topic | Open |
-|---|---|---|
-| 1 | Statistical Foundations & Inference | [Open page](https://mehrdadjalali-ai.github.io/stat-ml-teaching-materials/interactive/Chapter1_Statistical_Foundations_Inference.html) |
-| 2 | Machine Learning Foundations & Regression | [Open page](https://mehrdadjalali-ai.github.io/stat-ml-teaching-materials/interactive/Chapter2_ML_Foundations_Regression.html) |
-| 3 | Classification, Evaluation & Regularization | [Open page](https://mehrdadjalali-ai.github.io/stat-ml-teaching-materials/interactive/Chapter3_Classification_Evaluation.html) |
-| 4 | Unsupervised Learning, Time Series & Reporting | [Open page](https://mehrdadjalali-ai.github.io/stat-ml-teaching-materials/interactive/Chapter4_Unsupervised_TimeSeries_Reporting.html) |
+| Session | Notebook | Who | File | Colab |
+|---|---|---|---|---|
+| S3 | Demos 1.1–1.4 · Descriptive statistics | lecturer + Your turn | [`C1_S3_Demos_Descriptive.ipynb`](chapter1/demos/C1_S3_Demos_Descriptive.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter1/demos/C1_S3_Demos_Descriptive.ipynb) |
+| S3 | Lab 1.1 · Know Your Data | group 3–5 | [`Lab1.1_KnowYourData.ipynb`](chapter1/labs/lab1.1_know_your_data/Lab1.1_KnowYourData.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter1/labs/lab1.1_know_your_data/Lab1.1_KnowYourData.ipynb) |
+| S4 | Demos 1.5–1.8 · Inference | lecturer + Your turn | [`C1_S4_Demos_Inference.ipynb`](chapter1/demos/C1_S4_Demos_Inference.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter1/demos/C1_S4_Demos_Inference.ipynb) |
+| S4 | Lab 1.2 · From Sample to Decision | group 3–5 | [`Lab1.2_SampleToDecision.ipynb`](chapter1/labs/lab1.2_sample_to_decision/Lab1.2_SampleToDecision.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter1/labs/lab1.2_sample_to_decision/Lab1.2_SampleToDecision.ipynb) |
+| S4 | Exercise 1 · One Question, One Test | individual | [`Ex1_OneQuestionOneTest.ipynb`](chapter1/labs/ex1_individual/Ex1_OneQuestionOneTest.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter1/labs/ex1_individual/Ex1_OneQuestionOneTest.ipynb) |
 
-All four: <https://mehrdadjalali-ai.github.io/stat-ml-teaching-materials/interactive/>
+Interactive study guide: [Chapter 1](https://mehrdadjalali-ai.github.io/stat-ml-teaching-materials/interactive/Chapter1_Statistical_Foundations_Inference.html)
 
-Offline: download the `.html` files from the [`interactive/`](interactive/) folder and open them in any browser.
+## Chapter 2 · Machine Learning Foundations & Regression
 
-## Repository Goals
+| Session | Notebook | Who | File | Colab |
+|---|---|---|---|---|
+| S3 | Demos 2.1–2.4 · Data preparation | lecturer + Your turn | [`C2_S3_Demos_DataPreparation.ipynb`](chapter2/demos/C2_S3_Demos_DataPreparation.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter2/demos/C2_S3_Demos_DataPreparation.ipynb) |
+| S3 | Lab 2.1 · Get the Data Ready | group 3–5 | [`Lab2.1_DataReadiness.ipynb`](chapter2/labs/lab2.1_data_readiness/Lab2.1_DataReadiness.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter2/labs/lab2.1_data_readiness/Lab2.1_DataReadiness.ipynb) |
+| S4 | Demos 2.5–2.8 · Regression | lecturer + Your turn | [`C2_S4_Demos_Regression.ipynb`](chapter2/demos/C2_S4_Demos_Regression.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter2/demos/C2_S4_Demos_Regression.ipynb) |
+| S4 | Lab 2.2 · The Full Regression Workflow | group 3–5 | [`Lab2.2_RegressionWorkflow.ipynb`](chapter2/labs/lab2.2_regression_workflow/Lab2.2_RegressionWorkflow.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter2/labs/lab2.2_regression_workflow/Lab2.2_RegressionWorkflow.ipynb) |
+| S4 | Exercise 2 · Predict Diamond Prices | individual | [`Ex2_DiamondPrices.ipynb`](chapter2/labs/ex2_individual/Ex2_DiamondPrices.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter2/labs/ex2_individual/Ex2_DiamondPrices.ipynb) |
 
-- Organize the course material chapter by chapter.
-- Provide complete and beginner-friendly (master's level) learning resources for every chapter.
-- Separate lecture-support materials from practical lab activities.
+Interactive study guide: [Chapter 2](https://mehrdadjalali-ai.github.io/stat-ml-teaching-materials/interactive/Chapter2_ML_Foundations_Regression.html)
 
-## Course Structure
+## Chapters 3 and 4
 
-| Chapter | Folder |
-|---|---|
-| 1 · Statistical Foundations & Inference | [`chapter1/`](chapter1/) — `demos/`, `labs/lab1.1_know_your_data/`, `labs/lab1.2_sample_to_decision/`, `labs/ex1_individual/` |
-| 2 · Machine Learning Foundations & Regression | `Week_02_Machine_Learning_Foundations_and_Regression/Lecture_Support/` |
-| 3 · Classification, Evaluation & Regularization | `Week_03_Classification_Evaluation_and_Regularization/Lecture_Support/` |
-| 4 · Unsupervised Learning, Time Series & Reporting | `Week_04_Unsupervised_Learning_Time_Series_and_Reporting/Lecture_Support/` |
-| Interactive study guides | `interactive/` |
+Chapters 3 and 4 are being reworked in the same format. Until then their notebooks stay in `Week_03_…/` and `Week_04_…/` (data in `data/`). Study guides: [Chapter 3](https://mehrdadjalali-ai.github.io/stat-ml-teaching-materials/interactive/Chapter3_Classification_Evaluation.html) · [Chapter 4](https://mehrdadjalali-ai.github.io/stat-ml-teaching-materials/interactive/Chapter4_Unsupervised_TimeSeries_Reporting.html)
 
-Datasets: Chapter 1 uses [`Datasets/`](Datasets/) (penguins, diabetes, tips); Chapters 2–4 still use `data/`. The previous Week 1 notebooks are kept in [`archive/`](archive/).
+## How to work with a notebook
 
-## How each chapter runs
+1. Click **Open in Colab**, then **File › Save a copy in Drive** — otherwise your changes are lost.
+2. Run the first (setup) cell; it must print `ready`.
+3. Fill in the cells marked `TODO`.
+4. Lab folders also contain the **results sheet** (`LabX.Y_Results.pptx`) — fill it in and export it as PDF.
 
-Every chapter has **two theory sessions** (lecture + short in-class activities, theory slides on Moodle) and **two practical sessions** (lecturer demo → *Your turn* → group lab → Moodle upload).
+## Submission
 
-| Chapter 1 work | Who | Submit on Moodle |
-|---|---|---|
-| [Lab 1.1 · Know Your Data](chapter1/labs/lab1.1_know_your_data/) | group 3–5 | `Lab1.1_Group<Nr>.zip` |
-| [Lab 1.2 · From Sample to Decision](chapter1/labs/lab1.2_sample_to_decision/) | group 3–5 | `Lab1.2_Group<Nr>.zip` |
-| [Exercise 1 · One Question, One Test](chapter1/labs/ex1_individual/) | individual | `Ex1_<Lastname>_<StudentID>.ipynb` + HTML/PDF |
+**All work is submitted on Moodle as files** (notebook + PDF/HTML, groups as one ZIP). A GitHub or Colab link alone is **not** a submission.
 
-All work is submitted **on Moodle as files**; a GitHub link alone is not a submission.
-
-## Chapter 1 Learning Outcomes
-
-1. Distinguish variable types and perform dataset inspection.
-2. Compute and interpret descriptive statistics.
-3. Use visualizations to understand distributions and outliers.
-4. Explain sampling behavior and the Central Limit Theorem.
-5. Perform and interpret correlation, t-tests, and ANOVA.
-
-## Environment
-
-Install dependencies:
+## Run locally (optional)
 
 ```bash
 pip install -r requirements.txt
+jupyter notebook
 ```
-
-All notebooks are designed to run in both **Jupyter Notebook** and **Google Colab**.

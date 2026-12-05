@@ -5,6 +5,9 @@
 | `penguins.csv` | 344 × 7 | Chapter 1 · lecturer demos 1.1–1.8 | Palmer Station penguins (Gorman, Williams & Fraser 2014), via the `seaborn-data` repository |
 | `diabetes.csv` | 442 × 11 | Chapter 1 · group labs 1.1 and 1.2 | Efron et al. (2004), *Annals of Statistics*; distributed with scikit-learn as `load_diabetes` (unscaled values) |
 | `tips.csv` | 244 × 7 | Chapter 1 · Individual Exercise 1 | Bryant & Smith (1995), via the `seaborn-data` repository |
+| `mpg.csv` | 398 × 9 | Chapter 2 · lecturer demos 2.1–2.8 | Auto MPG (Quinlan 1993, UCI Machine Learning Repository), via the `seaborn-data` repository |
+| `house_energy.csv` | 152 × 8 | Chapter 2 · group labs 2.1 and 2.2 | synthetic teaching data, messy on purpose (gaps, duplicates, impossible records) |
+| `diamonds_5k.csv` | 5 000 × 10 | Chapter 2 · Individual Exercise 2 | random sample (seed 42) of the `diamonds` data from the `seaborn-data` repository |
 
 ## diabetes.csv — columns
 
@@ -25,5 +28,14 @@
 
 ## tips.csv — columns
 `total_bill` (US $) · `tip` (US $) · `sex` of the payer · `smoker` · `day` (Thur–Sun) · `time` (Lunch / Dinner) · `size` (party size).
+
+## mpg.csv — columns
+`mpg` (target, miles per gallon) · `cylinders` · `displacement` (cu. in.) · `horsepower` (6 missing) · `weight` (lbs) · `acceleration` (s, 0–60 mph) · `model_year` (70–82) · `origin` (usa / europe / japan) · `name` (identifier, never a feature).
+
+## house_energy.csv — columns
+`house_size_m2` · `bedrooms` · `building_age_years` · `city` (5 German cities) · `heating_type` · `insulation_grade` (A best … D worst) · `average_temperature_c` · `energy_consumption_kwh` (target, kWh per year).
+
+## diamonds_5k.csv — columns
+`carat` · `cut` (Fair < Good < Very Good < Premium < Ideal) · `color` (J worst … D best) · `clarity` (I1 < SI2 < SI1 < VS2 < VS1 < VVS2 < VVS1 < IF) · `depth` · `table` · `price` (target, US $) · `x` · `y` · `z` (mm).
 
 Every notebook loads these files with `load("<name>.csv")`: it finds this folder from anywhere inside the repository, and on Google Colab it reads the file directly from GitHub.
