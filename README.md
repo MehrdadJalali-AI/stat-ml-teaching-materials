@@ -28,9 +28,21 @@ Interactive study guide: [Chapter 1](https://mehrdadjalali-ai.github.io/stat-ml-
 
 Interactive study guide: [Chapter 2](https://mehrdadjalali-ai.github.io/stat-ml-teaching-materials/interactive/Chapter2_ML_Foundations_Regression.html)
 
-## Chapters 3 and 4
+## Chapter 3 · Classification, Evaluation & Regularisation
 
-Chapters 3 and 4 are being reworked in the same format. Until then their notebooks stay in `Week_03_…/` and `Week_04_…/` (data in `data/`). Study guides: [Chapter 3](https://mehrdadjalali-ai.github.io/stat-ml-teaching-materials/interactive/Chapter3_Classification_Evaluation.html) · [Chapter 4](https://mehrdadjalali-ai.github.io/stat-ml-teaching-materials/interactive/Chapter4_Unsupervised_TimeSeries_Reporting.html)
+| Session | Notebook | Who | File | Colab |
+|---|---|---|---|---|
+| S3 | Demos 3.1–3.4 · Classifiers | lecturer + Your turn | [`C3_S3_Demos_Classifiers.ipynb`](chapter3/demos/C3_S3_Demos_Classifiers.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter3/demos/C3_S3_Demos_Classifiers.ipynb) |
+| S3 | Lab 3.1 · Build and Compare Classifiers | group 3–5 | [`Lab3.1_BuildClassifiers.ipynb`](chapter3/labs/lab3.1_build_classifiers/Lab3.1_BuildClassifiers.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter3/labs/lab3.1_build_classifiers/Lab3.1_BuildClassifiers.ipynb) |
+| S4 | Demos 3.5–3.8 · Evaluation and tuning | lecturer + Your turn | [`C3_S4_Demos_Evaluation.ipynb`](chapter3/demos/C3_S4_Demos_Evaluation.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter3/demos/C3_S4_Demos_Evaluation.ipynb) |
+| S4 | Lab 3.2 · Evaluate, Tune and Decide | group 3–5 | [`Lab3.2_EvaluateTune.ipynb`](chapter3/labs/lab3.2_evaluate_tune/Lab3.2_EvaluateTune.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter3/labs/lab3.2_evaluate_tune/Lab3.2_EvaluateTune.ipynb) |
+| S4 | Exercise 3 · Diagnose Breast Tumours | individual | [`Ex3_BreastCancer.ipynb`](chapter3/labs/ex3_individual/Ex3_BreastCancer.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter3/labs/ex3_individual/Ex3_BreastCancer.ipynb) |
+
+Interactive study guide: [Chapter 3](https://mehrdadjalali-ai.github.io/stat-ml-teaching-materials/interactive/Chapter3_Classification_Evaluation.html)
+
+## Chapter 4
+
+Chapter 4 is being reworked in the same format. Until then its notebooks stay in `Week_04_…/` (data in `data/week4`). Study guide: [Chapter 4](https://mehrdadjalali-ai.github.io/stat-ml-teaching-materials/interactive/Chapter4_Unsupervised_TimeSeries_Reporting.html)
 
 ## How to work with a notebook
 

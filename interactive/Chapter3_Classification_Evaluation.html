@@ -403,19 +403,156 @@ print(classification_report(y_test, best.predict(X_test)))      # test set used 
 print("AUC", roc_auc_score(y_test, best.predict_proba(X_test)[:, 1]))</code></pre>
 </section>
 
+<section class="chap" id="practice" data-title="How the practical sessions work">
+  <div class="sec-head"><div><div class="secnum">Practical · Sessions 3 &amp; 4</div><h2>How the practical sessions work</h2></div></div>
+  <p>Chapter 3 has <b>four sessions of 3 hours</b>: two theory sessions and two practical sessions in Python.</p>
+  <div class="flow">
+    <div class="step on"><small>Lecturer</small><b>1 · Demo</b>Live code, every line explained.</div><span class="arrow">→</span>
+    <div class="step"><small>You, alone</small><b>2 · Your turn</b>5–10 min on the same idea.</div><span class="arrow">→</span>
+    <div class="step"><small>Your group</small><b>3 · Lab</b>3–5 students, ~60 min in class.</div><span class="arrow">→</span>
+    <div class="step"><small>Everyone</small><b>4 · Moodle</b>Upload the files.</div>
+  </div>
+  <div class="tablewrap"><table><tr><th>Session</th><th>Demos (Titanic)</th><th>Graded work</th><th>Who</th><th>Upload on Moodle</th></tr>
+    <tr><td><b>3</b> · Build classifiers</td><td><a href="#demo31">3.1</a> · <a href="#demo32">3.2</a> · <a href="#demo33">3.3</a> · <a href="#demo34">3.4</a></td><td><a href="#lab31">Lab 3.1 · Build and Compare Classifiers</a></td><td><span class="tag green">group 3–5</span></td><td><code>Lab3.1_Group&lt;Nr&gt;.zip</code></td></tr>
+    <tr><td><b>4</b> · Evaluate &amp; improve</td><td><a href="#demo35">3.5</a> · <a href="#demo36">3.6</a> · <a href="#demo37">3.7</a> · <a href="#demo38">3.8</a></td><td><a href="#lab32">Lab 3.2 · Evaluate, Tune and Decide</a></td><td><span class="tag green">group 3–5</span></td><td><code>Lab3.2_Group&lt;Nr&gt;.zip</code></td></tr>
+    <tr><td>at home</td><td>—</td><td><a href="#ex3">Individual Exercise 3 · Breast Cancer</a></td><td><span class="tag blue">individual</span></td><td><code>Ex3_&lt;Lastname&gt;_&lt;StudentID&gt;.ipynb</code> + HTML/PDF</td></tr>
+  </table></div>
+  <div class="callout"><b>Moodle is the only place that counts.</b>Upload every lab and exercise as files. A GitHub link alone is not a submission.</div>
+</section>
+
+<section class="chap" id="demo31" data-title="Demo 3.1 · Task & baseline">
+  <div class="sec-head"><div><div class="secnum">Session 3 · Demo 3.1</div><h2>The task, class balance and a baseline</h2></div></div>
+  <pre><code data-hl="py">df = load("titanic.csv")                       # 891 passengers, 38.4 % survived
+pd.crosstab(df["survived"], df["alive"])       # 'alive' IS the target → never a feature
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
+DummyClassifier(strategy="most_frequent").fit(X_train, y_train).score(X_test, y_test)   # 0.615</code></pre>
+  <div class="widget"><div class="wtitle">How good is “always predict the majority”?</div>
+    <div class="ctrls"><label><b>Share of the positive class <span id="d31v">0.38</span></b><input type="range" id="d31" min="0.01" max="0.5" step="0.01" value="0.38"></label></div>
+    <div class="feedback show info" id="d31Out"></div></div>
+  <div class="callout green"><b>🟠 Your turn 3.1 (5 min) — Why must <code>alive</code> never be a feature? Find one more column that copies another. What does <code>stratify=y</code> guarantee?</b></div>
+  <div class="btnrow"><a class="btn primary" target="_blank" rel="noopener" href="https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter3/demos/C3_S3_Demos_Classifiers.ipynb">▶ Open the Session 3 demos in Colab</a></div>
+</section>
+
+<section class="chap" id="demo32" data-title="Demo 3.2 · Logistic regression">
+  <div class="sec-head"><div><div class="secnum">Session 3 · Demo 3.2</div><h2>Logistic regression: one passenger’s probability</h2></div></div>
+  <pre><code data-hl="py">logreg = Pipeline([("prep", prep), ("model", LogisticRegression(max_iter=1000))]).fit(X_train, y_train)
+np.exp(logreg.named_steps["model"].coef_[0])   # odds ratios (numbers are standardised)
+logreg.predict_proba(new)[0, 1]                # probability for one passenger</code></pre>
+  <div class="widget"><div class="wtitle">The fitted Titanic model — build a passenger</div>
+    <div class="ctrls"><label><b>Sex</b><select id="d32s"><option value="female">female</option><option value="male">male</option></select></label>
+    <label><b>Class</b><select id="d32c"><option>1</option><option>2</option><option selected>3</option></select></label>
+    <label><b>Age <span id="d32av">30</span></b><input type="range" id="d32a" min="1" max="80" value="30"></label>
+    <label><b>Fare £ <span id="d32fv">8</span></b><input type="range" id="d32f" min="0" max="250" value="8"></label>
+    <label><b>Port</b><select id="d32e"><option>S</option><option>C</option><option>Q</option></select></label></div>
+    <div class="feedback show info" id="d32Out"></div></div>
+  <div class="callout green"><b>🟠 Your turn 3.2 (5 min) — Probability of a 30-year-old woman, 3rd class, alone, fare 8 £, port S (≈ 0.56). What is the odds ratio woman vs man?</b></div>
+  <p class="small">Play with the sigmoid and the threshold in <a href="#logreg">Logistic regression</a>.</p>
+</section>
+
+<section class="chap" id="demo33" data-title="Demo 3.3 · Tree & information gain">
+  <div class="sec-head"><div><div class="secnum">Session 3 · Demo 3.3</div><h2>Decision tree: which split gains the most information?</h2></div></div>
+  <pre><code data-hl="py">entropy(tr["survived"])            # 0.960
+info_gain(tr, "sex")               # 0.223  ← root
+info_gain(tr, "pclass")            # 0.088
+DecisionTreeClassifier(criterion="entropy", max_depth=3)   # test accuracy 0.804</code></pre>
+  <div class="widget"><div class="wtitle">Information-gain calculator (two children)</div>
+    <div class="ctrls"><label><b>Left: positives</b><input type="number" id="g1" value="233" min="0" style="width:80px"></label><label><b>Left: negatives</b><input type="number" id="g2" value="81" min="0" style="width:80px"></label>
+    <label><b>Right: positives</b><input type="number" id="g3" value="109" min="0" style="width:80px"></label><label><b>Right: negatives</b><input type="number" id="g4" value="468" min="0" style="width:80px"></label></div>
+    <div class="feedback show info" id="gOut"></div>
+    <p class="small">Preset = all 891 passengers split by sex (left = women). Try the worked example from the slides: 2/2 and 0/4.</p></div>
+  <div class="callout green"><b>🟠 Your turn 3.3 (5 min) — Which feature has the highest information gain? Write one path of the tree as an if … then … rule.</b></div>
+</section>
+
+<section class="chap" id="demo34" data-title="Demo 3.4 · k-NN & scaling">
+  <div class="sec-head"><div><div class="secnum">Session 3 · Demo 3.4</div><h2>k-NN — and why scaling matters</h2></div></div>
+  <pre><code data-hl="py">make_pipeline(raw_prep, KNeighborsClassifier(5))   # no scaling → accuracy 0.670
+make_pipeline(prep,     KNeighborsClassifier(5))   # scaled     → accuracy 0.816
+# best k by 5-fold stratified CV: 17 (CV accuracy 0.826)</code></pre>
+  <div class="callout"><b>Try it.</b>In <a href="#knn">k-nearest neighbours</a> set “Feature scale” to <i>not scaled</i> and watch the regions; move k from 1 to 25.</div>
+  <div class="callout green"><b>🟠 Your turn 3.4 (5 min) — Why does fare dominate the distance without scaling? Why is k = 1 useless although its training accuracy is almost 100 %?</b></div>
+</section>
+
+<section class="chap" id="demo35" data-title="Demo 3.5 · Confusion matrix">
+  <div class="sec-head"><div><div class="secnum">Session 4 · Demo 3.5</div><h2>Confusion matrix and the four metrics</h2></div></div>
+  <pre><code data-hl="py">cm = confusion_matrix(y_test, logreg.predict(X_test))   # TN 98 · FP 12 · FN 23 · TP 46
+print(classification_report(y_test, pred))</code></pre>
+  <div class="widget"><div class="wtitle">Metrics from any confusion matrix</div>
+    <div class="ctrls"><label><b>TP</b><input type="number" id="m1" value="46" style="width:80px"></label><label><b>FP</b><input type="number" id="m2" value="12" style="width:80px"></label><label><b>FN</b><input type="number" id="m3" value="23" style="width:80px"></label><label><b>TN</b><input type="number" id="m4" value="98" style="width:80px"></label></div>
+    <div class="feedback show info" id="mOut"></div><p class="small">Try the fraud example: TP 30 · FP 20 · FN 10 · TN 940.</p></div>
+  <div class="callout green"><b>🟠 Your turn 3.5 (5 min) — Compute accuracy, precision, recall and specificity by hand from TN, FP, FN, TP.</b></div>
+  <div class="btnrow"><a class="btn primary" target="_blank" rel="noopener" href="https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter3/demos/C3_S4_Demos_Evaluation.ipynb">▶ Open the Session 4 demos in Colab</a></div>
+</section>
+
+<section class="chap" id="demo36" data-title="Demo 3.6 · Threshold & ROC">
+  <div class="sec-head"><div><div class="secnum">Session 4 · Demo 3.6</div><h2>Move the threshold on the real Titanic test set</h2></div></div>
+  <pre><code data-hl="py">p = logreg.predict_proba(X_test)[:, 1]
+(p >= t).astype(int)                 # a different t → a different confusion matrix
+roc_auc_score(y_test, p)             # 0.844</code></pre>
+  <div class="widget"><div class="wtitle">179 test passengers · logistic regression</div>
+    <div class="ctrls"><label><b>Threshold <span id="d36v">0.50</span></b><input type="range" id="d36" min="0.02" max="0.98" step="0.01" value="0.5"></label></div>
+    <div class="feedback show info" id="d36Out"></div></div>
+  <div class="callout green"><b>🟠 Your turn 3.6 (5 min) — Find the highest threshold with recall ≥ 0.85. What precision do you pay?</b></div>
+  <p class="small">The full ROC curve: <a href="#roc">ROC curve &amp; AUC</a>.</p>
+</section>
+
+<section class="chap" id="demo37" data-title="Demo 3.7 · Overfitting">
+  <div class="sec-head"><div><div class="secnum">Session 4 · Demo 3.7</div><h2>Tree depth: training vs cross-validation</h2></div></div>
+  <pre><code data-hl="py">for d in range(1, 16):
+    m = Pipeline([("prep", prep), ("model", DecisionTreeClassifier(max_depth=d))])
+    m.fit(X_train, y_train).score(X_train, y_train), cross_val_score(m, X_train, y_train, cv=cv).mean()</code></pre>
+  <div class="widget"><div class="wtitle">Titanic results from the demo notebook</div>
+    <div class="ctrls"><label><b>max_depth <span id="d37v">4</span></b><input type="range" id="d37" min="1" max="15" value="4"></label></div>
+    <div class="feedback show info" id="d37Out"></div></div>
+  <div class="callout green"><b>🟠 Your turn 3.7 (5 min) — Which depth would you choose and why? Label depth 1 and depth 15 as bias or variance.</b></div>
+</section>
+
+<section class="chap" id="demo38" data-title="Demo 3.8 · Tuning & drift">
+  <div class="sec-head"><div><div class="secnum">Session 4 · Demo 3.8</div><h2>GridSearchCV — and drift in miniature</h2></div></div>
+  <pre><code data-hl="py">grid = GridSearchCV(tree_pipe, {"model__max_depth": [2, 3, 4, 5, 6, 8], "model__min_samples_leaf": [1, 5, 10, 20]},
+                    cv=StratifiedKFold(5, shuffle=True, random_state=42), scoring="roc_auc").fit(X_train, y_train)
+# best: depth 4, leaf 5 · CV AUC 0.852 · test AUC (once!) 0.818
+# trained on Southampton only: 0.804 on Southampton, 0.781 on Cherbourg/Queenstown</code></pre>
+  <div class="callout"><b>Honest tuning.</b>The grid tries 24 settings × 5 folds = 120 fits on the training set. The test set is used once, after the choice. See <a href="#select">Model selection &amp; tuning</a> and <a href="#drift">Concept drift</a>.</div>
+  <div class="callout green"><b>🟠 Your turn 3.8 (8 min) — Tune k-NN: n_neighbors 3…31 (odd) × weights uniform/distance, scoring roc_auc. Report the best setting, CV AUC and test AUC.</b></div>
+</section>
+
+<section class="chap" id="lab31" data-title="Lab 3.1 · Build classifiers">
+  <div class="sec-head"><div><div class="secnum">Session 3 · Group lab</div><h2>Lab 3.1 · Build and Compare Classifiers: Who Will Leave?</h2></div></div>
+  <p>Data: <code>customer_churn.csv</code> — 1 500 telecom customers, 25 % churn. Groups of 3–5, ~65 min in class.</p>
+  <div class="tablewrap"><table><tr><th>Task</th><th>What you do</th><th>Results row</th></tr><tr><td>1</td><td>Explore the target: balance, missing values, churn per contract</td><td>1</td></tr><tr><td>2</td><td>Stratified split + DummyClassifier baseline</td><td>2</td></tr><tr><td>3</td><td>Preprocessing in one ColumnTransformer</td><td>3</td></tr><tr><td>4</td><td>Logistic regression: metrics and odds ratios</td><td>4</td></tr><tr><td>5</td><td>Decision tree (depth 3): plot and the riskiest rule</td><td>5</td></tr><tr><td>6</td><td>k-NN with k chosen by stratified CV</td><td>6</td></tr><tr><td>7</td><td>Recommendation for the retention team</td><td>7</td></tr></table></div>
+  <div class="callout"><b>Submit on Moodle:</b> <code>Lab3.1_Group&lt;Nr&gt;.zip = notebook + Lab3.1_Results.pdf</code></div>
+  <div class="btnrow"><a class="btn primary" target="_blank" rel="noopener" href="https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter3/labs/lab3.1_build_classifiers/Lab3.1_BuildClassifiers.ipynb">▶ Open the notebook in Colab</a></div>
+</section>
+
+<section class="chap" id="lab32" data-title="Lab 3.2 · Evaluate & tune">
+  <div class="sec-head"><div><div class="secnum">Session 4 · Group lab</div><h2>Lab 3.2 · Evaluate, Tune and Decide</h2></div></div>
+  <p>A missed churner costs €200, a retention offer €30. Same data and pipeline as Lab 3.1.</p>
+  <div class="tablewrap"><table><tr><th>Task</th><th>What you do</th><th>Results row</th></tr><tr><td>1</td><td>Confusion matrix in business words</td><td>1</td></tr><tr><td>2</td><td>Metrics and the accuracy paradox</td><td>2</td></tr><tr><td>3</td><td>ROC curves and AUC of three models</td><td>3</td></tr><tr><td>4</td><td>Cost-based threshold with cross-validated probabilities</td><td>4</td></tr><tr><td>5</td><td>Tree depth: training vs CV</td><td>5</td></tr><tr><td>6</td><td>GridSearchCV for C and the tree</td><td>6</td></tr><tr><td>7</td><td>Decision: model, threshold, saving</td><td>7</td></tr></table></div>
+  <div class="callout"><b>Submit on Moodle:</b> <code>Lab3.2_Group&lt;Nr&gt;.zip = notebook + Lab3.2_Results.pdf</code></div>
+  <div class="btnrow"><a class="btn primary" target="_blank" rel="noopener" href="https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter3/labs/lab3.2_evaluate_tune/Lab3.2_EvaluateTune.ipynb">▶ Open the notebook in Colab</a></div>
+</section>
+
+<section class="chap" id="ex3" data-title="Exercise 3 · Breast cancer">
+  <div class="sec-head"><div><div class="secnum">Individual exercise</div><h2>Individual Exercise 3 · Diagnose Breast Tumours</h2></div></div>
+  <p>Data: <code>breast_cancer.csv</code> — 569 tumours, 30 measurements, positive class = malignant. Graded, work alone.</p>
+  <div class="tablewrap"><table><tr><th>Task</th><th>What you do</th><th>Results row</th></tr><tr><td>A</td><td>Explore, stratified split, baseline</td><td>20 %</td></tr><tr><td>B</td><td>Three models with CV recall and AUC</td><td>20 %</td></tr><tr><td>C</td><td>Confusion matrix and test metrics</td><td>20 %</td></tr><tr><td>D</td><td>ROC and the highest threshold with recall ≥ 0.98</td><td>20 %</td></tr><tr><td>E</td><td>Tune C and explain the model to a doctor</td><td>20 %</td></tr></table></div>
+  <div class="callout"><b>Submit on Moodle:</b> <code>Ex3_&lt;Lastname&gt;_&lt;StudentID&gt;.ipynb + the same notebook as HTML/PDF</code></div>
+  <div class="btnrow"><a class="btn primary" target="_blank" rel="noopener" href="https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter3/labs/ex3_individual/Ex3_BreastCancer.ipynb">▶ Open the notebook in Colab</a></div>
+</section>
+
 <section class="chap" id="links" data-title="Notebooks & homework">
   <div class="sec-head"><div><div class="secnum">Section 11</div><h2>Course notebooks, homework &amp; resources</h2></div></div>
   <div class="links">
-    <a href="https://github.com/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/Week_03_Classification_Evaluation_and_Regularization/Lecture_Support/01_Week3_Day1_Decision_Trees_and_Evaluation.ipynb" target="_blank" rel="noopener"><b>Day 1 · Logistic regression &amp; trees</b><span>Baseline, probabilities &amp; threshold, Gini vs. entropy, max_depth</span></a>
-    <a href="https://github.com/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/Week_03_Classification_Evaluation_and_Regularization/Lecture_Support/02_Week3_Day2_KNN_Best_k_and_Model_Comparison.ipynb" target="_blank" rel="noopener"><b>Day 2 · KNN, best k, metrics</b><span>Scaling, confusion matrix, k plots, CV comparison</span></a>
-    <a href="https://github.com/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/Week_03_Classification_Evaluation_and_Regularization/Lecture_Support/03_Week3_Day3_Concept_Drift_Model_Selection_ROC_AUC.ipynb" target="_blank" rel="noopener"><b>Day 3 · Drift, ROC–AUC, tuning</b><span>Generalisation, drift simulation, thresholds, GridSearchCV</span></a>
+    <a href="https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter3/demos/C3_S3_Demos_Classifiers.ipynb" target="_blank" rel="noopener"><b>Session 3 · Demos 3.1–3.4 (Colab)</b><span>Baseline, logistic regression, decision tree, k-NN</span></a>
+    <a href="https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter3/demos/C3_S4_Demos_Evaluation.ipynb" target="_blank" rel="noopener"><b>Session 4 · Demos 3.5–3.8 (Colab)</b><span>Confusion matrix, ROC, overfitting, GridSearchCV, drift</span></a>
+    <a href="#lab31"><b>Labs 3.1 &amp; 3.2 (groups)</b><span>Customer churn: build, evaluate, tune, decide</span></a>
     <a href="https://www.datacamp.com/tutorial/k-nearest-neighbor-classification-scikit-learn" target="_blank" rel="noopener"><b>DataCamp · KNN with scikit-learn</b><span>Workflow, distances, choosing k</span></a>
     <a href="https://www.datacamp.com/tutorial/decision-tree-classification-python" target="_blank" rel="noopener"><b>DataCamp · Decision trees</b><span>Attribute selection, visualisation, tuning</span></a>
     <a href="https://www.datacamp.com/tutorial/what-is-a-confusion-matrix-in-machine-learning" target="_blank" rel="noopener"><b>DataCamp · Confusion matrix</b><span>TP, TN, FP, FN, precision and recall</span></a>
     <a href="https://scikit-learn.org/stable/modules/model_evaluation.html" target="_blank" rel="noopener"><b>scikit-learn · Model evaluation</b><span>All classification metrics and ROC</span></a>
-    <a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html" target="_blank" rel="noopener"><b>Breast Cancer Wisconsin dataset</b><span>Data for the individual homework</span></a>
+    <a href="https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter3/labs/ex3_individual/Ex3_BreastCancer.ipynb" target="_blank" rel="noopener"><b>Exercise 3 · Breast cancer (Colab)</b><span>Individual, graded — upload on Moodle</span></a>
   </div>
-  <div class="nb"><span class="ico">📝</span><div><b>Individual homework: breast cancer (malignant vs. benign).</b> Explore the classes and their balance. Train logistic regression, a decision tree and KNN, and evaluate each with the confusion matrix, accuracy, precision, recall and F1. Tune at least two of max_depth, n_neighbors and C. Plot ROC curves and compare AUCs. Test thresholds 0.3, 0.5 and 0.7 for logistic regression. Discuss over- or underfitting, and argue which metric matters most for cancer screening.</div></div>
+  <div class="nb"><span class="ico">📝</span><div><b>Individual Exercise 3: breast cancer (malignant vs. benign).</b> See <a href="#ex3">Exercise 3</a> for the five parts. Submit the notebook and an HTML/PDF copy on <b>Moodle</b> — a GitHub link alone is not a submission.</div></div>
 </section>
 
 <section class="chap" id="quiz" data-title="Self-check quiz">
@@ -967,5 +1104,49 @@ renderQuiz('#quizBox', [
   { q: 'Tuning KNN with k = 1, 3, 5, 7, 9. Best practice?', opts: ['Pick k with the best test accuracy', 'Pick k with cross-validation on the training data, then test once', 'Always use k = 1', 'Pick the largest k'], a: 1, why: 'The test set must stay untouched until the final evaluation.' },
   { q: 'Missing a true disease case is much costlier than a false alarm. Which metric should guide selection?', opts: ['Precision', 'Recall', 'Accuracy', 'Specificity'], a: 1, why: 'Recall = TP / (TP + FN) directly penalises misses.' }
 ]);
+</script>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id), f3=v=>(isFinite(v)?v.toFixed(3):"—");
+// 3.1 baseline
+function d31(){const p=+$("d31").value;$("d31v").textContent=p.toFixed(2);
+ $("d31Out").innerHTML=`Always predicting the majority gives <b>accuracy ${(100*(1-p)).toFixed(0)} %</b> and <b>recall 0</b>. Every real model must beat this — and with rare positives accuracy alone is useless.`;}
+$("d31").oninput=d31; d31();
+// 3.2 passenger
+const W={"b0": -0.0335, "coef": {"num__pclass": -0.922, "num__age": -0.5028, "num__sibsp": -0.2606, "num__parch": -0.0664, "num__fare": 0.1003, "cat__sex_female": 1.2994, "cat__sex_male": -1.3207, "cat__embarked_C": 0.0322, "cat__embarked_Q": 0.3048, "cat__embarked_S": -0.3583}, "mean": [2.309, 29.5561, 0.493, 0.3904, 31.8198], "sd": [0.833, 13.0161, 1.06, 0.8375, 48.0253]};
+function d32(){const sex=$("d32s").value,c=+$("d32c").value,a=+$("d32a").value,fa=+$("d32f").value,e=$("d32e").value;
+ $("d32av").textContent=a;$("d32fv").textContent=fa;
+ const raw=[c,a,0,0,fa],nm=["num__pclass","num__age","num__sibsp","num__parch","num__fare"];
+ let z=W.b0; raw.forEach((v,i)=>z+=W.coef[nm[i]]*(v-W.mean[i])/W.sd[i]);
+ z+=W.coef["cat__sex_"+sex]+W.coef["cat__embarked_"+e];
+ const p=1/(1+Math.exp(-z));
+ $("d32Out").innerHTML=`z = <b>${z.toFixed(2)}</b> → P(survived) = σ(z) = <b>${p.toFixed(2)}</b> → class at 0.5: <b>${p>=.5?"survived":"died"}</b> · odds = ${(p/(1-p)).toFixed(2)} : 1 <span class="small">(travelling alone)</span>`;}
+["d32s","d32c","d32a","d32f","d32e"].forEach(i=>$(i).oninput=d32); d32();
+// 3.3 info gain
+const H=(a,b)=>{const n=a+b;if(!n)return 0;return [a,b].reduce((s,k)=>k?s-k/n*Math.log2(k/n):s,0);};
+function g(){const a=+$("g1").value,b=+$("g2").value,c=+$("g3").value,d=+$("g4").value,n=a+b+c+d;
+ const hp=H(a+c,b+d),hl=H(a,b),hr=H(c,d),w=(a+b)/n*hl+(c+d)/n*hr;
+ $("gOut").innerHTML=`H(parent) = <b>${f3(hp)}</b> · H(left) = ${f3(hl)} · H(right) = ${f3(hr)} · weighted = ${f3(w)} → <b>information gain = ${f3(hp-w)}</b> · Gini(parent) = ${f3(1-((a+c)/n)**2-((b+d)/n)**2)}`;}
+["g1","g2","g3","g4"].forEach(i=>$(i).oninput=g); g();
+// 3.5 metrics
+function m(){const tp=+$("m1").value,fp=+$("m2").value,fn=+$("m3").value,tn=+$("m4").value,n=tp+fp+fn+tn;
+ const pr=tp/(tp+fp),re=tp/(tp+fn),sp=tn/(tn+fp);
+ $("mOut").innerHTML=`accuracy <b>${f3((tp+tn)/n)}</b> · precision <b>${f3(pr)}</b> · recall <b>${f3(re)}</b> · specificity <b>${f3(sp)}</b> · F1 <b>${f3(2*pr*re/(pr+re))}</b> · FPR ${f3(1-sp)}`;}
+["m1","m2","m3","m4"].forEach(i=>$(i).oninput=m); m();
+// 3.6 threshold on real probabilities
+const P=[0.068, 0.048, 0.155, 0.036, 0.672, 0.443, 0.753, 0.328, 0.347, 0.161, 0.158, 0.089, 0.585, 0.232, 0.471, 0.177, 0.379, 0.088, 0.131, 0.767, 0.088, 0.777, 0.084, 0.434, 0.087, 0.961, 0.158, 0.264, 0.123, 0.127, 0.073, 0.948, 0.095, 0.1, 0.131, 0.154, 0.153, 0.369, 0.158, 0.839, 0.128, 0.968, 0.122, 0.863, 0.763, 0.115, 0.089, 0.401, 0.769, 0.882, 0.923, 0.571, 0.721, 0.228, 0.722, 0.096, 0.072, 0.417, 0.64, 0.427, 0.609, 0.702, 0.136, 0.134, 0.411, 0.555, 0.943, 0.076, 0.21, 0.261, 0.744, 0.125, 0.688, 0.959, 0.199, 0.05, 0.07, 0.08, 0.153, 0.546, 0.071, 0.119, 0.146, 0.096, 0.775, 0.283, 0.107, 0.514, 0.563, 0.951, 0.484, 0.484, 0.075, 0.088, 0.3, 0.809, 0.638, 0.158, 0.07, 0.098, 0.202, 0.91, 0.721, 0.895, 0.096, 0.489, 0.323, 0.088, 0.123, 0.407, 0.158, 0.013, 0.093, 0.308, 0.76, 0.158, 0.159, 0.136, 0.084, 0.202, 0.09, 0.651, 0.051, 0.486, 0.127, 0.091, 0.435, 0.484, 0.102, 0.496, 0.097, 0.09, 0.672, 0.158, 0.332, 0.119, 0.947, 0.158, 0.721, 0.088, 0.408, 0.148, 0.595, 0.354, 0.139, 0.245, 0.088, 0.214, 0.903, 0.858, 0.093, 0.224, 0.913, 0.731, 0.25, 0.568, 0.239, 0.081, 0.262, 0.802, 0.582, 0.827, 0.721, 0.871, 0.894, 0.613, 0.082, 0.314, 0.829, 0.557, 0.054, 0.125, 0.577, 0.213, 0.816, 0.119, 0.231, 0.882, 0.166], Y=[0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0];
+function d36(){const t=+$("d36").value;$("d36v").textContent=t.toFixed(2);let tp=0,fp=0,fn=0,tn=0;
+ P.forEach((p,i)=>{const yh=p>=t?1:0;if(yh&&Y[i])tp++;else if(yh)fp++;else if(Y[i])fn++;else tn++;});
+ $("d36Out").innerHTML=`<table style="margin-bottom:6px"><tr><th></th><th>pred. died</th><th>pred. survived</th></tr><tr><th>died</th><td>TN = ${tn}</td><td>FP = ${fp}</td></tr><tr><th>survived</th><td>FN = ${fn}</td><td>TP = ${tp}</td></tr></table>
+ precision <b>${f3(tp/(tp+fp))}</b> · recall <b>${f3(tp/(tp+fn))}</b> · accuracy ${f3((tp+tn)/179)} · flagged ${tp+fp} of 179`;}
+$("d36").oninput=d36; d36();
+// 3.7 depth table
+const TR=[.789,.805,.833,.841,.865,.886,.892,.917,.934,.940,.954,.955,.959,.962,.963], CV=[.789,.791,.806,.813,.803,.799,.802,.789,.801,.784,.778,.774,.773,.777,.774];
+function d37(){const d=+$("d37").value;$("d37v").textContent=d;const gap=TR[d-1]-CV[d-1];
+ const verdict=d<=2?"underfitting (high bias)":d<=5?"good balance":"overfitting (high variance)";
+ $("d37Out").innerHTML=`training <b>${TR[d-1].toFixed(3)}</b> · 5-fold CV <b>${CV[d-1].toFixed(3)}</b> · gap ${gap.toFixed(3)} → <b>${verdict}</b>${d==4?" · best CV score":""}`;}
+$("d37").oninput=d37; d37();
+})();
 </script>
 </body></html>

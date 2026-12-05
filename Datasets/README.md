@@ -8,6 +8,9 @@
 | `mpg.csv` | 398 × 9 | Chapter 2 · lecturer demos 2.1–2.8 | Auto MPG (Quinlan 1993, UCI Machine Learning Repository), via the `seaborn-data` repository |
 | `house_energy.csv` | 152 × 8 | Chapter 2 · group labs 2.1 and 2.2 | synthetic teaching data, messy on purpose (gaps, duplicates, impossible records) |
 | `diamonds_5k.csv` | 5 000 × 10 | Chapter 2 · Individual Exercise 2 | random sample (seed 42) of the `diamonds` data from the `seaborn-data` repository |
+| `titanic.csv` | 891 × 15 | Chapter 3 · lecturer demos 3.1–3.8 | Titanic passenger list, via the `seaborn-data` repository |
+| `customer_churn.csv` | 1 500 × 10 | Chapter 3 · group labs 3.1 and 3.2 | synthetic teaching data (telecom churn, ~25 % positive, a few gaps) |
+| `breast_cancer.csv` | 569 × 31 | Chapter 3 · Individual Exercise 3 | Breast Cancer Wisconsin (Diagnostic), Wolberg et al. (1995); distributed with scikit-learn |
 
 ## diabetes.csv — columns
 
@@ -37,5 +40,14 @@
 
 ## diamonds_5k.csv — columns
 `carat` · `cut` (Fair < Good < Very Good < Premium < Ideal) · `color` (J worst … D best) · `clarity` (I1 < SI2 < SI1 < VS2 < VS1 < VVS2 < VVS1 < IF) · `depth` · `table` · `price` (target, US $) · `x` · `y` · `z` (mm).
+
+## titanic.csv — columns
+`survived` (target, 0/1) · `pclass` · `sex` · `age` (177 missing) · `sibsp` · `parch` · `fare` · `embarked` · and derived or leaky columns that must **not** be features: `class`, `who`, `adult_male`, `deck`, `embark_town`, `alive` (= the target), `alone`.
+
+## customer_churn.csv — columns
+`customer_id` (identifier, never a feature) · `senior` (0/1) · `tenure_months` · `contract` (month-to-month / one-year / two-year) · `internet_service` (DSL / Fiber / no internet) · `payment_method` · `monthly_charge` (€) · `total_charges` (€) · `support_calls` · `churn` (target, yes/no).
+
+## breast_cancer.csv — columns
+`diagnosis` (target: malignant / benign) · 30 measurements of the cell nuclei: mean, standard error and worst value of radius, texture, perimeter, area, smoothness, compactness, concavity, concave points, symmetry and fractal dimension.
 
 Every notebook loads these files with `load("<name>.csv")`: it finds this folder from anywhere inside the repository, and on Google Colab it reads the file directly from GitHub.
