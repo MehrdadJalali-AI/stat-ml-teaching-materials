@@ -217,10 +217,10 @@ h2{overflow-wrap:break-word}
   <h1>Statistical Foundations &amp; Inference</h1>
   <p class="lead">Before any model, you have to <b>understand your data</b> (descriptive statistics), <b>understand uncertainty</b> (probability and distributions), and <b>make decisions from samples</b> (inference). Every section below has something you can move, click or simulate.</p>
   <div class="objectives">
-    <div><b>Day 1 · Understand your data</b>Data types, mean / median / mode, variance / SD / range, plots</div>
-    <div><b>Day 2 · Understand uncertainty</b>Probability rules, binomial, Poisson, normal and uniform distributions, skewness</div>
-    <div><b>Day 3 · Data-driven decisions</b>Sampling, Central Limit Theorem, confidence intervals, p-values</div>
-    <div><b>Tests you will use</b>t-test (2 groups), ANOVA (3+ groups), Pearson correlation</div>
+    <div><b>Session 1 · Theory · Understand your data</b>Data types, center, spread, plots, probability</div>
+    <div><b>Session 2 · Theory · Data-driven decisions</b>Distributions, sampling, CLT, confidence intervals, tests, p-values</div>
+    <div><b>Session 3 · Practical · Describe in Python</b><a href="#demo11">Demos 1.1–1.4</a> + <a href="#lab11">Lab 1.1</a> (group)</div>
+    <div><b>Session 4 · Practical · Decide in Python</b><a href="#demo15">Demos 1.5–1.8</a> + <a href="#lab12">Lab 1.2</a> (group) + <a href="#ex1">Exercise 1</a> (individual)</div>
   </div>
 </header>
 <div class="layout">
@@ -497,22 +497,205 @@ m, se = a.mean(), stats.sem(a)                             # 95% CI for a mean
 stats.t.interval(0.95, len(a) - 1, loc=m, scale=se)</code></pre>
 </section>
 
+<section class="chap" id="practice" data-title="How the practical sessions work">
+  <div class="sec-head"><div><div class="secnum">Practical · Sessions 3 &amp; 4</div><h2>How the practical sessions work</h2></div></div>
+  <p>Chapter 1 has <b>four sessions of 3 hours</b>: two theory sessions with short in-class activities, then two practical sessions in Python. In every practical session the rhythm is the same.</p>
+  <div class="flow">
+    <div class="step on"><small>Lecturer</small><b>1 · Demo</b>Live code on the projector, every line explained.</div><span class="arrow">→</span>
+    <div class="step"><small>You, alone</small><b>2 · Your turn</b>5–10 min: the same idea, a new question.</div><span class="arrow">→</span>
+    <div class="step"><small>Your group</small><b>3 · Lab</b>3–5 students, ~60 min in class, finish at home.</div><span class="arrow">→</span>
+    <div class="step"><small>Everyone</small><b>4 · Moodle</b>Upload before the deadline.</div>
+  </div>
+  <div class="tablewrap"><table><tr><th>Session</th><th>Demos (lecturer + your turn)</th><th>Graded work</th><th>Who</th><th>Upload on Moodle</th></tr>
+    <tr><td><b>3</b> · Describe your data</td><td><a href="#demo11">1.1</a> · <a href="#demo12">1.2</a> · <a href="#demo13">1.3</a> · <a href="#demo14">1.4</a></td><td><a href="#lab11">Lab 1.1 · Know Your Data</a></td><td><span class="tag green">group 3–5</span></td><td><code>Lab1.1_Group&lt;Nr&gt;.zip</code></td></tr>
+    <tr><td><b>4</b> · From sample to decision</td><td><a href="#demo15">1.5</a> · <a href="#demo16">1.6</a> · <a href="#demo17">1.7</a> · <a href="#demo18">1.8</a></td><td><a href="#lab12">Lab 1.2 · From Sample to Decision</a></td><td><span class="tag green">group 3–5</span></td><td><code>Lab1.2_Group&lt;Nr&gt;.zip</code></td></tr>
+    <tr><td>at home</td><td>—</td><td><a href="#ex1">Individual Exercise 1</a></td><td><span class="tag blue">individual</span></td><td><code>Ex1_&lt;Lastname&gt;_&lt;StudentID&gt;.ipynb</code> + HTML/PDF</td></tr>
+  </table></div>
+  <div class="callout"><b>Moodle is the only place that counts.</b>Every lab and exercise is uploaded on Moodle as a file. You may add your GitHub link in the comment field, but a link alone is not a submission.</div>
+</section>
+
+<section class="chap" id="demo11" data-title="Demo 1.1 · Load & inspect">
+  <div class="sec-head"><div><div class="secnum">Session 3 · Demo 1.1</div><h2>Load and inspect a dataset</h2></div></div>
+  <p>Before any statistic, answer three questions: <b>how big</b> is the data, <b>what type</b> is each column, and <b>what is missing</b>? The demo uses the Palmer penguins (344 penguins, 3 species, 3 islands).</p>
+  <pre><code data-hl="py">df = load("penguins.csv")
+df.shape                 # (344, 7)
+df.info()                # dtypes + non-null counts
+df.isna().sum()          # sex: 11 missing, 4 numbers: 2 missing each
+df["species"].value_counts()</code></pre>
+  <div class="widget"><div class="wtitle">Inspect it yourself</div>
+    <p class="small">Click a column to see its type and a one-line summary — exactly what <code>info()</code> and <code>value_counts()</code> / <code>describe()</code> would tell you.</p>
+    <div class="btnrow" id="d11Cols"></div><div class="feedback show info" id="d11Out"></div>
+  </div>
+  <div class="callout green"><b>🟠 Your turn 1.1 (5 min)</b>How many penguins live on each island? Which column has the most missing values, and how many rows are complete?</div>
+  <div class="btnrow"><a class="btn primary" target="_blank" rel="noopener" href="https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter1/demos/C1_S3_Demos_Descriptive.ipynb">▶ Open the Session 3 demos in Colab</a></div>
+</section>
+
+<section class="chap" id="demo12" data-title="Demo 1.2 · Center & spread">
+  <div class="sec-head"><div><div class="secnum">Session 3 · Demo 1.2</div><h2>Center and spread — and what one typing error does</h2></div></div>
+  <pre><code data-hl="py">mass = df["body_mass_g"].dropna()
+mass.mean(), mass.median(), mass.mode()[0]          # center
+mass.var(), mass.std(), mass.max() - mass.min()     # spread
+mass.quantile(.75) - mass.quantile(.25)             # IQR
+df.groupby("species")["body_mass_g"].agg(["mean", "median", "std"])</code></pre>
+  <div class="widget"><div class="wtitle">Add one wrong value</div>
+    <p class="small">The 333 complete penguins weigh between 2,700 and 6,300 g. Somebody types one extra value. Watch which statistics move.</p>
+    <div class="ctrls"><label><b>Wrong value <span data-for="d12V">5000</span> g</b><input type="range" id="d12V" min="2700" max="60000" step="100" value="5000"></label></div>
+    <div class="kpis" id="d12K"></div><div class="feedback show info" id="d12Out"></div>
+  </div>
+  <div class="callout green"><b>🟠 Your turn 1.2 (8 min)</b>Compute mean, median, SD and IQR of <code>flipper_length_mm</code> per sex. Which measures would you report if the data might contain typing errors?</div>
+</section>
+
+<section class="chap" id="demo13" data-title="Demo 1.3 · Visualize">
+  <div class="sec-head"><div><div class="secnum">Session 3 · Demo 1.3</div><h2>Visualize: one picture per question</h2></div></div>
+  <div class="tablewrap"><table><tr><th>Question</th><th>Plot</th><th>seaborn</th></tr>
+    <tr><td>What is the shape?</td><td>histogram</td><td><code>sns.histplot(df, x=...)</code></td></tr>
+    <tr><td>Do groups differ? Outliers?</td><td>boxplot</td><td><code>sns.boxplot(df, x="species", y=...)</code></td></tr>
+    <tr><td>Do two numbers move together?</td><td>scatter</td><td><code>sns.scatterplot(df, x=..., y=..., hue=...)</code></td></tr>
+    <tr><td>How many per category?</td><td>bar / count</td><td><code>sns.countplot(df, x="island")</code></td></tr></table></div>
+  <div class="widget"><div class="wtitle">Two peaks — why?</div>
+    <p class="small">Histogram of penguin bill length. Change the number of bins, then split by species.</p>
+    <div class="ctrls"><label><b>Bins <span data-for="d13B">25</span></b><input type="range" id="d13B" min="4" max="60" value="25"></label></div>
+    <div class="btnrow"><button class="btn sel" id="d13All">All penguins</button><button class="btn" id="d13Sp">Colour by species</button></div>
+    <div id="d13Plot"></div><div class="legend" id="d13L"></div><div class="feedback show info" id="d13Out"></div>
+  </div>
+  <div class="callout green"><b>🟠 Your turn 1.3 (8 min)</b>Plot the bill-length histogram for all penguins, then with <code>hue="species"</code>. What does the second plot explain about the first?</div>
+</section>
+
+<section class="chap" id="demo14" data-title="Demo 1.4 · Distributions">
+  <div class="sec-head"><div><div class="secnum">Session 3 · Demo 1.4</div><h2>Distributions in <code>scipy.stats</code>: model vs. data</h2></div></div>
+  <pre><code data-hl="py">df.select_dtypes("number").skew()                      # shape in one number
+mu, sigma = g.mean(), g.std()                          # g = Gentoo body mass
+1 - stats.norm.cdf(5500, mu, sigma)                    # P(mass > 5500) under a normal model
+(g > 5500).mean()                                      # ... and in the data
+stats.binom.pmf(2, n=2, p=0.7)                         # both eggs hatch
+1 - stats.poisson.cdf(4, mu=3)                         # at least 5 seals in an hour</code></pre>
+  <div class="widget"><div class="wtitle">Does the normal model fit?</div>
+    <p class="small">Gentoo body mass (n = 119) with a normal curve that uses the sample mean and SD. Move the threshold and compare the model's probability with the real share.</p>
+    <div class="ctrls"><label><b>Threshold <span data-for="d14T">5500</span> g</b><input type="range" id="d14T" min="4000" max="6200" step="50" value="5500"></label></div>
+    <div id="d14Plot"></div><div class="kpis" id="d14K"></div>
+  </div>
+  <div class="callout green"><b>🟠 Your turn 1.4 (8 min)</b>Which numerical column is most skewed? A colony loses on average 2 chicks per week (Poisson): P(no chick lost)? P(more than 4)?</div>
+</section>
+
+<section class="chap" id="demo15" data-title="Demo 1.5 · Sampling & CLT">
+  <div class="sec-head"><div><div class="secnum">Session 4 · Demo 1.5</div><h2>Random vs. stratified samples</h2></div></div>
+  <pre><code data-hl="py">srs   = df.sample(30, random_state=1)                                     # simple random
+strat = df.groupby("species", group_keys=False).sample(frac=30/len(df))   # stratified
+means = rng.choice(population, size=(5000, n)).mean(axis=1)               # CLT in one line</code></pre>
+  <div class="widget"><div class="wtitle">Draw a sample of 30 penguins</div>
+    <p class="small">The population is 44 % Adelie, 20 % Chinstrap and 36 % Gentoo. A random sample of 30 can miss that badly; a stratified sample keeps the shares by design.</p>
+    <div class="btnrow"><button class="btn primary" id="d15Go">↻ Draw both samples</button></div>
+    <div id="d15Plot"></div><div class="legend" id="d15L"></div><div class="feedback show info" id="d15Out"></div>
+  </div>
+  <p class="small">For the Central Limit Theorem itself, use the <a href="#clt">CLT simulator</a> above — Demo 1.5 does the same in Python with an exponential population.</p>
+  <div class="callout green"><b>🟠 Your turn 1.5 (5 min)</b>Repeat the CLT plot with a uniform population. From which n do the sample means look normal?</div>
+  <div class="btnrow"><a class="btn primary" target="_blank" rel="noopener" href="https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter1/demos/C1_S4_Demos_Inference.ipynb">▶ Open the Session 4 demos in Colab</a></div>
+</section>
+
+<section class="chap" id="demo16" data-title="Demo 1.6 · Confidence intervals">
+  <div class="sec-head"><div><div class="secnum">Session 4 · Demo 1.6</div><h2>A confidence interval in three lines</h2></div></div>
+  <pre><code data-hl="py">g = df.loc[df.species == "Gentoo", "body_mass_g"]
+m, se = g.mean(), stats.sem(g)                               # SE = s / √n
+stats.t.interval(0.95, df=len(g) - 1, loc=m, scale=se)       # → [5001, 5183] g</code></pre>
+  <div class="widget"><div class="wtitle">CI per species</div>
+    <p class="small">Choose a species and a variable. The interval width depends on two things only: the spread (s) and the sample size (n).</p>
+    <div class="btnrow" id="d16Sp"></div><div class="btnrow" id="d16Var"></div>
+    <div class="ctrls"><label><b>Confidence level <span data-for="d16C">95</span> %</b><input type="range" id="d16C" min="80" max="99" value="95"></label></div>
+    <div id="d16Plot"></div><div class="feedback show info" id="d16Out"></div>
+  </div>
+  <div class="callout green"><b>🟠 Your turn 1.6 (5 min)</b>Compute the 95 % CI for Adelie body mass. Wider or narrower than Gentoo — and which number explains it?</div>
+</section>
+
+<section class="chap" id="demo17" data-title="Demo 1.7 · t-test & ANOVA">
+  <div class="sec-head"><div><div class="secnum">Session 4 · Demo 1.7</div><h2>The test recipe: question → H₀/H₁ → test → p → sentence</h2></div></div>
+  <pre><code data-hl="py">t, p = stats.ttest_ind(male, female, equal_var=False)        # 2 groups (Welch)
+F, p = stats.f_oneway(*[g["flipper_length_mm"] for _, g in df.groupby("species")])   # 3+ groups</code></pre>
+  <div class="widget"><div class="wtitle">Run a Welch t-test on the penguins</div>
+    <p class="small">Pick a variable and two groups. The page computes the same t and p as <code>stats.ttest_ind(..., equal_var=False)</code>.</p>
+    <div class="btnrow" id="d17Var"></div>
+    <div class="btnrow" id="d17Grp"></div>
+    <div id="d17Plot"></div><div class="kpis" id="d17K"></div><div class="feedback show" id="d17Out"></div>
+  </div>
+  <div class="callout green"><b>🟠 Your turn 1.7 (10 min)</b>Do Adelie and Chinstrap differ in flipper length? Write H₀ and H₁, run the test, write one sentence.</div>
+</section>
+
+<section class="chap" id="demo18" data-title="Demo 1.8 · Correlation trap">
+  <div class="sec-head"><div><div class="secnum">Session 4 · Demo 1.8</div><h2>Correlation — and Simpson's paradox</h2></div></div>
+  <pre><code data-hl="py">stats.pearsonr(df.flipper_length_mm, df.body_mass_g)     # r = 0.87
+stats.pearsonr(df.bill_length_mm, df.bill_depth_mm)       # r = -0.23  ... really?
+for sp, g in df.groupby("species"):
+    print(sp, stats.pearsonr(g.bill_length_mm, g.bill_depth_mm))</code></pre>
+  <div class="widget"><div class="wtitle">One cloud or three?</div>
+    <p class="small">Bill length vs. bill depth. Overall the trend goes <b>down</b>. Now colour by species.</p>
+    <div class="btnrow"><button class="btn sel" id="d18All">All penguins</button><button class="btn" id="d18Sp">By species</button></div>
+    <div id="d18Plot"></div><div class="legend" id="d18L"></div><div class="feedback show info" id="d18Out"></div>
+  </div>
+  <div class="callout amber"><b>Lesson</b>A hidden third variable (here: species) can reverse a correlation. Look at groups before you trust one r — and never read r as causation.</div>
+</section>
+
+<section class="chap" id="lab11" data-title="Lab 1.1 · Know Your Data">
+  <div class="sec-head"><div><div class="secnum">Session 3 · Group lab</div><h2>Lab 1.1 · Know Your Data</h2></div></div>
+  <p><b>Goal:</b> describe a real medical dataset with numbers and pictures, and judge whether a normal model fits. <b>Data:</b> <code>diabetes.csv</code> — 442 patients, 10 baseline measures and disease progression one year later.</p>
+  <div class="tablewrap"><table><tr><th>#</th><th>Task</th><th>Python</th><th>Time</th></tr>
+    <tr><td>1</td><td>Inspect: size, types, missing values</td><td><code>shape · dtypes · isna()</code></td><td>5 min</td></tr>
+    <tr><td>2</td><td>Central tendency of bmi, bp, progression</td><td><code>mean · median · mode</code></td><td>8 min</td></tr>
+    <tr><td>3</td><td>Dispersion + bp by sex</td><td><code>var · std · quantile · groupby</code></td><td>8 min</td></tr>
+    <tr><td>4</td><td>One figure, three panels</td><td><code>histplot · boxplot · regplot</code></td><td>12 min</td></tr>
+    <tr><td>5</td><td>Skewness + normal model for bp &gt; 110</td><td><code>skew · stats.norm.cdf</code></td><td>10 min</td></tr>
+    <tr><td>6</td><td>Three sentences for a doctor</td><td>markdown</td><td>7 min</td></tr>
+    <tr><td>⭐7</td><td>Challenge: strongest pair of variables</td><td><code>corr()</code></td><td>optional</td></tr></table></div>
+  <div class="grid2">
+    <div class="card"><h4>Files</h4><p><code>chapter1/labs/lab1.1_know_your_data/</code><br><code>Lab1.1_KnowYourData.ipynb</code> · <code>Lab1.1_Results.pptx</code></p><a class="btn" target="_blank" rel="noopener" href="https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter1/labs/lab1.1_know_your_data/Lab1.1_KnowYourData.ipynb">▶ Open in Colab</a></div>
+    <div class="card"><h4>Submit on Moodle</h4><p>Groups of 3–5 · one representative uploads <code>Lab1.1_Group&lt;Nr&gt;.zip</code> = notebook + results sheet as PDF · before Session 4.</p></div>
+  </div>
+</section>
+
+<section class="chap" id="lab12" data-title="Lab 1.2 · Sample to Decision">
+  <div class="sec-head"><div><div class="secnum">Session 4 · Group lab</div><h2>Lab 1.2 · From Sample to Decision</h2></div></div>
+  <p><b>Goal:</b> simulate the CLT, estimate with uncertainty and choose the right test — on the same <code>diabetes.csv</code>.</p>
+  <div class="tablewrap"><table><tr><th>#</th><th>Task</th><th>Python</th><th>Time</th></tr>
+    <tr><td>1</td><td>CLT: sample means for n = 2, 10, 50</td><td><code>rng.choice(...).mean(axis=1)</code></td><td>10 min</td></tr>
+    <tr><td>2</td><td>95 % CI for mean BMI</td><td><code>stats.t.interval</code></td><td>8 min</td></tr>
+    <tr><td>3</td><td>Welch t-test: bp and progression by sex</td><td><code>stats.ttest_ind(equal_var=False)</code></td><td>10 min</td></tr>
+    <tr><td>4</td><td>ANOVA: progression by BMI group</td><td><code>pd.cut · stats.f_oneway</code></td><td>10 min</td></tr>
+    <tr><td>5</td><td>Correlation bmi ↔ progression</td><td><code>stats.pearsonr</code></td><td>7 min</td></tr>
+    <tr><td>6</td><td>Question → Test → Result → Meaning → Limitation</td><td>markdown</td><td>8 min</td></tr>
+    <tr><td>⭐7</td><td>Challenge: Mann–Whitney U</td><td><code>stats.mannwhitneyu</code></td><td>optional</td></tr></table></div>
+  <div class="grid2">
+    <div class="card"><h4>Files</h4><p><code>chapter1/labs/lab1.2_sample_to_decision/</code><br><code>Lab1.2_SampleToDecision.ipynb</code> · <code>Lab1.2_Results.pptx</code></p><a class="btn" target="_blank" rel="noopener" href="https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter1/labs/lab1.2_sample_to_decision/Lab1.2_SampleToDecision.ipynb">▶ Open in Colab</a></div>
+    <div class="card"><h4>Submit on Moodle</h4><p>Groups of 3–5 · one representative uploads <code>Lab1.2_Group&lt;Nr&gt;.zip</code> = notebook + results sheet as PDF · before the next session.</p></div>
+  </div>
+</section>
+
+<section class="chap" id="ex1" data-title="Individual Exercise 1">
+  <div class="sec-head"><div><div class="secnum">Individual · at home</div><h2>Individual Exercise 1 · One Dataset, One Question, One Test</h2></div></div>
+  <p>The whole Chapter 1 workflow, <b>on your own</b>, on a new dataset: <code>tips.csv</code> — 244 restaurant bills.</p>
+  <div class="flow">
+    <div class="step"><small>15 %</small><b>A · Inspect</b>types of every column</div><span class="arrow">→</span>
+    <div class="step"><small>20 %</small><b>B · Describe</b>center, spread, skew of tip %</div><span class="arrow">→</span>
+    <div class="step"><small>20 %</small><b>C · Visualize</b>≥ 2 figures</div><span class="arrow">→</span>
+    <div class="step"><small>25 %</small><b>D · Test</b>H₀/H₁ + the right test</div><span class="arrow">→</span>
+    <div class="step"><small>20 %</small><b>E · Interpret</b>5 sentences for a manager</div>
+  </div>
+  <div class="callout"><b>Submit on Moodle — every student</b><code>Ex1_&lt;Lastname&gt;_&lt;StudentID&gt;.ipynb</code> <b>and</b> the same notebook as HTML or PDF. Deadline: before Chapter 2. A GitHub link may be added as a comment, but the files must be uploaded.</div>
+  <a class="btn primary" target="_blank" rel="noopener" href="https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter1/labs/ex1_individual/Ex1_OneQuestionOneTest.ipynb">▶ Open in Colab</a>
+</section>
+
 <section class="chap" id="links" data-title="Notebooks & resources">
-  <div class="sec-head"><div><div class="secnum">Section 16</div><h2>Course notebooks &amp; resources</h2></div></div>
+  <div class="sec-head"><div><div class="secnum">Resources</div><h2>Course notebooks &amp; resources</h2></div></div>
   <div class="links">
-    <a href="https://github.com/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/Week_01_Statistical_Foundations_and_Inference/Lecture_Support/01_Data_Types_and_Descriptive_Statistics.ipynb" target="_blank" rel="noopener"><b>Practical 1 · Data types &amp; descriptive stats</b><span>Inspect a dataset, identify variable types, group statistics</span></a>
-    <a href="https://github.com/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/Week_01_Statistical_Foundations_and_Inference/Lecture_Support/02_Central_Tendency_Dispersion_and_Visualization.ipynb" target="_blank" rel="noopener"><b>Practical 2 · Centre, spread &amp; plots</b><span>Mean vs. median with outliers, histogram, box plot, scatter</span></a>
-    <a href="https://github.com/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/Week_01_Statistical_Foundations_and_Inference/Lecture_Support/03_Distributions_Skewness_Sampling_and_CLT.ipynb" target="_blank" rel="noopener"><b>Practical 3 · Distributions &amp; CLT</b><span>Normal / uniform / Poisson, skewness, sample sizes 5–100</span></a>
-    <a href="https://github.com/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/Week_01_Statistical_Foundations_and_Inference/Lecture_Support/04_Inferential_Statistics_ttest_ANOVA_Correlation.ipynb" target="_blank" rel="noopener"><b>Practical 4 · t-test, ANOVA, correlation</b><span>From data to decisions</span></a>
-    <a href="https://github.com/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/Week_01_Statistical_Foundations_and_Inference/Lecture_Support/05_One_Question_One_Test_One_Interpretation.ipynb" target="_blank" rel="noopener"><b>Practical 5 · One question, one test</b><span>H₀/H₁, one method, CI, honest interpretation</span></a>
-    <a href="https://github.com/MehrdadJalali-AI/stat-ml-teaching-materials/tree/main/Week_01_Statistical_Foundations_and_Inference/Practical_Lab" target="_blank" rel="noopener"><b>Practical lab + solutions</b><span>Guided lab and detailed solutions</span></a>
+    <a href="https://github.com/MehrdadJalali-AI/stat-ml-teaching-materials/tree/main/chapter1" target="_blank" rel="noopener"><b>Chapter 1 on GitHub</b><span>Demos, labs, individual exercise</span></a>
+    <a href="https://github.com/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter1/demos/C1_S3_Demos_Descriptive.ipynb" target="_blank" rel="noopener"><b>Session 3 · Demos 1.1–1.4</b><span>Inspect, center &amp; spread, plots, distributions</span></a>
+    <a href="https://github.com/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter1/demos/C1_S4_Demos_Inference.ipynb" target="_blank" rel="noopener"><b>Session 4 · Demos 1.5–1.8</b><span>Sampling, CLT, CI, t-test, ANOVA, correlation</span></a>
+    <a href="https://github.com/MehrdadJalali-AI/stat-ml-teaching-materials/tree/main/chapter1/labs/lab1.1_know_your_data" target="_blank" rel="noopener"><b>Lab 1.1 · Know Your Data</b><span>Group lab · diabetes.csv</span></a>
+    <a href="https://github.com/MehrdadJalali-AI/stat-ml-teaching-materials/tree/main/chapter1/labs/lab1.2_sample_to_decision" target="_blank" rel="noopener"><b>Lab 1.2 · From Sample to Decision</b><span>Group lab · diabetes.csv</span></a>
+    <a href="https://github.com/MehrdadJalali-AI/stat-ml-teaching-materials/tree/main/chapter1/labs/ex1_individual" target="_blank" rel="noopener"><b>Individual Exercise 1</b><span>tips.csv · one question, one test</span></a>
     <a href="https://seeing-theory.brown.edu/" target="_blank" rel="noopener"><b>Seeing Theory (Brown)</b><span>Visual introduction to probability &amp; statistics</span></a>
     <a href="https://docs.scipy.org/doc/scipy/reference/stats.html" target="_blank" rel="noopener"><b>scipy.stats reference</b><span>All distributions and tests</span></a>
     <a href="https://www.khanacademy.org/math/statistics-probability" target="_blank" rel="noopener"><b>Khan Academy · Statistics</b><span>Short videos for each topic</span></a>
-    <a href="https://archive.ics.uci.edu/dataset/109/wine" target="_blank" rel="noopener"><b>UCI Wine dataset</b><span>Suggested data for the individual exercise</span></a>
   </div>
-  <div class="nb"><span class="ico">📝</span><div><b>Individual exercise (7 days).</b> On a <i>new</i> dataset (e.g. Wine): inspect it, identify types, compute mean / variance / SD, make a histogram, box plot and scatter plot, analyse skewness, run a correlation, a t-test (2 groups) and an ANOVA (3 groups). Focus on <b>interpretation</b>. Submit a GitHub link with a clear notebook.</div></div>
 </section>
+
 
 <section class="chap" id="quiz" data-title="Self-check quiz">
   <div class="sec-head"><div><div class="secnum">Section 17</div><h2>Self-check quiz</h2></div></div>
@@ -780,8 +963,8 @@ const rmse = (y, p) => Math.sqrt(mean(y.map((v, i) => (v - p[i]) ** 2)));
     ['Phase 1', 'Business / research question', 'Define the problem, the objectives and the success metrics. E.g. “Why did online sales drop over the last 3 months?”', 'All chapters'],
     ['Phase 1', 'Data collection', 'Gather raw data from databases, APIs, surveys or web scraping.', 'Data Management course'],
     ['Phase 1', 'Cleaning & preparation', 'Handle missing values and duplicates, and transform data into a usable format (ETL).', 'Chapter 2'],
-    ['Phase 2', 'Exploratory data analysis', 'Summary statistics and plots to find patterns, anomalies and relationships.', 'Chapter 1 · Day 1'],
-    ['Phase 2', 'Statistical inference', 'Test hypotheses: is the observed pattern statistically significant or just noise?', 'Chapter 1 · Day 3'],
+    ['Phase 2', 'Exploratory data analysis', 'Summary statistics and plots to find patterns, anomalies and relationships.', 'Chapter 1 · Sessions 1 & 3'],
+    ['Phase 2', 'Statistical inference', 'Test hypotheses: is the observed pattern statistically significant or just noise?', 'Chapter 1 · Sessions 2 & 4'],
     ['Phase 2', 'Modelling / ML', 'Select and train algorithms to classify, predict, cluster or forecast.', 'Chapters 2–4'],
     ['Phase 3', 'Evaluation', 'Assess performance with metrics such as accuracy, precision, recall or R².', 'Chapters 2–3'],
     ['Phase 3', 'Interpretation & communication', 'Turn technical results into actionable insights for stakeholders (reports, dashboards).', 'Chapter 4 · Day 3'],
@@ -1169,5 +1352,181 @@ renderQuiz('#quizBox', [
   { q: 'You want to know if study hours and exam scores move together. Which method?', opts: ['ANOVA', 't-test', 'Correlation', 'Mode'], a: 2, why: 'Two numerical variables, relationship → Pearson correlation.' },
   { q: 'A 95 % confidence interval for mean height is [168, 172] cm. The best interpretation is…', opts: ['95 % of students are between 168 and 172 cm', 'The procedure captures the true mean in about 95 % of repeated samples', 'μ is definitely in this interval', 'The sample mean is 95 % accurate'], a: 1, why: 'Confidence describes the long-run reliability of the interval method, not individual heights.' }
 ]);
+</script>
+<script>
+// ===== Practical demos 1.1–1.8 (Palmer penguins, 333 complete rows) =====
+(function () {
+  const RAW = [[0,2,1,39.1,18.7,181,3750],[0,2,0,39.5,17.4,186,3800],[0,2,0,40.3,18.0,195,3250],[0,2,0,36.7,19.3,193,3450],[0,2,1,39.3,20.6,190,3650],[0,2,0,38.9,17.8,181,3625],[0,2,1,39.2,19.6,195,4675],[0,2,0,41.1,17.6,182,3200],[0,2,1,38.6,21.2,191,3800],[0,2,1,34.6,21.1,198,4400],[0,2,0,36.6,17.8,185,3700],[0,2,0,38.7,19.0,195,3450],[0,2,1,42.5,20.7,197,4500],[0,2,0,34.4,18.4,184,3325],[0,2,1,46.0,21.5,194,4200],[0,0,0,37.8,18.3,174,3400],[0,0,1,37.7,18.7,180,3600],[0,0,0,35.9,19.2,189,3800],[0,0,1,38.2,18.1,185,3950],[0,0,1,38.8,17.2,180,3800],[0,0,0,35.3,18.9,187,3800],[0,0,1,40.6,18.6,183,3550],[0,0,0,40.5,17.9,187,3200],[0,0,0,37.9,18.6,172,3150],[0,0,1,40.5,18.9,180,3950],[0,1,0,39.5,16.7,178,3250],[0,1,1,37.2,18.1,178,3900],[0,1,0,39.5,17.8,188,3300],[0,1,1,40.9,18.9,184,3900],[0,1,0,36.4,17.0,195,3325],[0,1,1,39.2,21.1,196,4150],[0,1,1,38.8,20.0,190,3950],[0,1,0,42.2,18.5,180,3550],[0,1,0,37.6,19.3,181,3300],[0,1,1,39.8,19.1,184,4650],[0,1,0,36.5,18.0,182,3150],[0,1,1,40.8,18.4,195,3900],[0,1,0,36.0,18.5,186,3100],[0,1,1,44.1,19.7,196,4400],[0,1,0,37.0,16.9,185,3000],[0,1,1,39.6,18.8,190,4600],[0,1,1,41.1,19.0,182,3425],[0,1,0,36.0,17.9,190,3450],[0,1,1,42.3,21.2,191,4150],[0,0,0,39.6,17.7,186,3500],[0,0,1,40.1,18.9,188,4300],[0,0,0,35.0,17.9,190,3450],[0,0,1,42.0,19.5,200,4050],[0,0,0,34.5,18.1,187,2900],[0,0,1,41.4,18.6,191,3700],[0,0,0,39.0,17.5,186,3550],[0,0,1,40.6,18.8,193,3800],[0,0,0,36.5,16.6,181,2850],[0,0,1,37.6,19.1,194,3750],[0,0,0,35.7,16.9,185,3150],[0,0,1,41.3,21.1,195,4400],[0,0,0,37.6,17.0,185,3600],[0,0,1,41.1,18.2,192,4050],[0,0,0,36.4,17.1,184,2850],[0,0,1,41.6,18.0,192,3950],[0,0,0,35.5,16.2,195,3350],[0,0,1,41.1,19.1,188,4100],[0,2,0,35.9,16.6,190,3050],[0,2,1,41.8,19.4,198,4450],[0,2,0,33.5,19.0,190,3600],[0,2,1,39.7,18.4,190,3900],[0,2,0,39.6,17.2,196,3550],[0,2,1,45.8,18.9,197,4150],[0,2,0,35.5,17.5,190,3700],[0,2,1,42.8,18.5,195,4250],[0,2,0,40.9,16.8,191,3700],[0,2,1,37.2,19.4,184,3900],[0,2,0,36.2,16.1,187,3550],[0,2,1,42.1,19.1,195,4000],[0,2,0,34.6,17.2,189,3200],[0,2,1,42.9,17.6,196,4700],[0,2,0,36.7,18.8,187,3800],[0,2,1,35.1,19.4,193,4200],[0,1,0,37.3,17.8,191,3350],[0,1,1,41.3,20.3,194,3550],[0,1,1,36.3,19.5,190,3800],[0,1,0,36.9,18.6,189,3500],[0,1,1,38.3,19.2,189,3950],[0,1,0,38.9,18.8,190,3600],[0,1,0,35.7,18.0,202,3550],[0,1,1,41.1,18.1,205,4300],[0,1,0,34.0,17.1,185,3400],[0,1,1,39.6,18.1,186,4450],[0,1,0,36.2,17.3,187,3300],[0,1,1,40.8,18.9,208,4300],[0,1,0,38.1,18.6,190,3700],[0,1,1,40.3,18.5,196,4350],[0,1,0,33.1,16.1,178,2900],[0,1,1,43.2,18.5,192,4100],[0,0,0,35.0,17.9,192,3725],[0,0,1,41.0,20.0,203,4725],[0,0,0,37.7,16.0,183,3075],[0,0,1,37.8,20.0,190,4250],[0,0,0,37.9,18.6,193,2925],[0,0,1,39.7,18.9,184,3550],[0,0,0,38.6,17.2,199,3750],[0,0,1,38.2,20.0,190,3900],[0,0,0,38.1,17.0,181,3175],[0,0,1,43.2,19.0,197,4775],[0,0,0,38.1,16.5,198,3825],[0,0,1,45.6,20.3,191,4600],[0,0,0,39.7,17.7,193,3200],[0,0,1,42.2,19.5,197,4275],[0,0,0,39.6,20.7,191,3900],[0,0,1,42.7,18.3,196,4075],[0,2,0,38.6,17.0,188,2900],[0,2,1,37.3,20.5,199,3775],[0,2,0,35.7,17.0,189,3350],[0,2,1,41.1,18.6,189,3325],[0,2,0,36.2,17.2,187,3150],[0,2,1,37.7,19.8,198,3500],[0,2,0,40.2,17.0,176,3450],[0,2,1,41.4,18.5,202,3875],[0,2,0,35.2,15.9,186,3050],[0,2,1,40.6,19.0,199,4000],[0,2,0,38.8,17.6,191,3275],[0,2,1,41.5,18.3,195,4300],[0,2,0,39.0,17.1,191,3050],[0,2,1,44.1,18.0,210,4000],[0,2,0,38.5,17.9,190,3325],[0,2,1,43.1,19.2,197,3500],[0,1,0,36.8,18.5,193,3500],[0,1,1,37.5,18.5,199,4475],[0,1,0,38.1,17.6,187,3425],[0,1,1,41.1,17.5,190,3900],[0,1,0,35.6,17.5,191,3175],[0,1,1,40.2,20.1,200,3975],[0,1,0,37.0,16.5,185,3400],[0,1,1,39.7,17.9,193,4250],[0,1,0,40.2,17.1,193,3400],[0,1,1,40.6,17.2,187,3475],[0,1,0,32.1,15.5,188,3050],[0,1,1,40.7,17.0,190,3725],[0,1,0,37.3,16.8,192,3000],[0,1,1,39.0,18.7,185,3650],[0,1,1,39.2,18.6,190,4250],[0,1,0,36.6,18.4,184,3475],[0,1,0,36.0,17.8,195,3450],[0,1,1,37.8,18.1,193,3750],[0,1,0,36.0,17.1,187,3700],[0,1,1,41.5,18.5,201,4000],[1,1,0,46.5,17.9,192,3500],[1,1,1,50.0,19.5,196,3900],[1,1,1,51.3,19.2,193,3650],[1,1,0,45.4,18.7,188,3525],[1,1,1,52.7,19.8,197,3725],[1,1,0,45.2,17.8,198,3950],[1,1,0,46.1,18.2,178,3250],[1,1,1,51.3,18.2,197,3750],[1,1,0,46.0,18.9,195,4150],[1,1,1,51.3,19.9,198,3700],[1,1,0,46.6,17.8,193,3800],[1,1,1,51.7,20.3,194,3775],[1,1,0,47.0,17.3,185,3700],[1,1,1,52.0,18.1,201,4050],[1,1,0,45.9,17.1,190,3575],[1,1,1,50.5,19.6,201,4050],[1,1,1,50.3,20.0,197,3300],[1,1,0,58.0,17.8,181,3700],[1,1,0,46.4,18.6,190,3450],[1,1,1,49.2,18.2,195,4400],[1,1,0,42.4,17.3,181,3600],[1,1,1,48.5,17.5,191,3400],[1,1,0,43.2,16.6,187,2900],[1,1,1,50.6,19.4,193,3800],[1,1,0,46.7,17.9,195,3300],[1,1,1,52.0,19.0,197,4150],[1,1,0,50.5,18.4,200,3400],[1,1,1,49.5,19.0,200,3800],[1,1,0,46.4,17.8,191,3700],[1,1,1,52.8,20.0,205,4550],[1,1,0,40.9,16.6,187,3200],[1,1,1,54.2,20.8,201,4300],[1,1,0,42.5,16.7,187,3350],[1,1,1,51.0,18.8,203,4100],[1,1,1,49.7,18.6,195,3600],[1,1,0,47.5,16.8,199,3900],[1,1,0,47.6,18.3,195,3850],[1,1,1,52.0,20.7,210,4800],[1,1,0,46.9,16.6,192,2700],[1,1,1,53.5,19.9,205,4500],[1,1,1,49.0,19.5,210,3950],[1,1,0,46.2,17.5,187,3650],[1,1,1,50.9,19.1,196,3550],[1,1,0,45.5,17.0,196,3500],[1,1,0,50.9,17.9,196,3675],[1,1,1,50.8,18.5,201,4450],[1,1,0,50.1,17.9,190,3400],[1,1,1,49.0,19.6,212,4300],[1,1,1,51.5,18.7,187,3250],[1,1,0,49.8,17.3,198,3675],[1,1,0,48.1,16.4,199,3325],[1,1,1,51.4,19.0,201,3950],[1,1,0,45.7,17.3,193,3600],[1,1,1,50.7,19.7,203,4050],[1,1,0,42.5,17.3,187,3350],[1,1,1,52.2,18.8,197,3450],[1,1,0,45.2,16.6,191,3250],[1,1,1,49.3,19.9,203,4050],[1,1,1,50.2,18.8,202,3800],[1,1,0,45.6,19.4,194,3525],[1,1,1,51.9,19.5,206,3950],[1,1,0,46.8,16.5,189,3650],[1,1,0,45.7,17.0,195,3650],[1,1,1,55.8,19.8,207,4000],[1,1,0,43.5,18.1,202,3400],[1,1,1,49.6,18.2,193,3775],[1,1,1,50.8,19.0,210,4100],[1,1,0,50.2,18.7,198,3775],[2,0,0,46.1,13.2,211,4500],[2,0,1,50.0,16.3,230,5700],[2,0,0,48.7,14.1,210,4450],[2,0,1,50.0,15.2,218,5700],[2,0,1,47.6,14.5,215,5400],[2,0,0,46.5,13.5,210,4550],[2,0,0,45.4,14.6,211,4800],[2,0,1,46.7,15.3,219,5200],[2,0,0,43.3,13.4,209,4400],[2,0,1,46.8,15.4,215,5150],[2,0,0,40.9,13.7,214,4650],[2,0,1,49.0,16.1,216,5550],[2,0,0,45.5,13.7,214,4650],[2,0,1,48.4,14.6,213,5850],[2,0,0,45.8,14.6,210,4200],[2,0,1,49.3,15.7,217,5850],[2,0,0,42.0,13.5,210,4150],[2,0,1,49.2,15.2,221,6300],[2,0,0,46.2,14.5,209,4800],[2,0,1,48.7,15.1,222,5350],[2,0,1,50.2,14.3,218,5700],[2,0,0,45.1,14.5,215,5000],[2,0,0,46.5,14.5,213,4400],[2,0,1,46.3,15.8,215,5050],[2,0,0,42.9,13.1,215,5000],[2,0,1,46.1,15.1,215,5100],[2,0,1,47.8,15.0,215,5650],[2,0,0,48.2,14.3,210,4600],[2,0,1,50.0,15.3,220,5550],[2,0,1,47.3,15.3,222,5250],[2,0,0,42.8,14.2,209,4700],[2,0,0,45.1,14.5,207,5050],[2,0,1,59.6,17.0,230,6050],[2,0,0,49.1,14.8,220,5150],[2,0,1,48.4,16.3,220,5400],[2,0,0,42.6,13.7,213,4950],[2,0,1,44.4,17.3,219,5250],[2,0,0,44.0,13.6,208,4350],[2,0,1,48.7,15.7,208,5350],[2,0,0,42.7,13.7,208,3950],[2,0,1,49.6,16.0,225,5700],[2,0,0,45.3,13.7,210,4300],[2,0,1,49.6,15.0,216,4750],[2,0,1,50.5,15.9,222,5550],[2,0,0,43.6,13.9,217,4900],[2,0,0,45.5,13.9,210,4200],[2,0,1,50.5,15.9,225,5400],[2,0,0,44.9,13.3,213,5100],[2,0,1,45.2,15.8,215,5300],[2,0,0,46.6,14.2,210,4850],[2,0,1,48.5,14.1,220,5300],[2,0,0,45.1,14.4,210,4400],[2,0,1,50.1,15.0,225,5000],[2,0,0,46.5,14.4,217,4900],[2,0,1,45.0,15.4,220,5050],[2,0,0,43.8,13.9,208,4300],[2,0,1,45.5,15.0,220,5000],[2,0,0,43.2,14.5,208,4450],[2,0,1,50.4,15.3,224,5550],[2,0,0,45.3,13.8,208,4200],[2,0,1,46.2,14.9,221,5300],[2,0,0,45.7,13.9,214,4400],[2,0,1,54.3,15.7,231,5650],[2,0,0,45.8,14.2,219,4700],[2,0,1,49.8,16.8,230,5700],[2,0,1,49.5,16.2,229,5800],[2,0,0,43.5,14.2,220,4700],[2,0,1,50.7,15.0,223,5550],[2,0,0,47.7,15.0,216,4750],[2,0,1,46.4,15.6,221,5000],[2,0,1,48.2,15.6,221,5100],[2,0,0,46.5,14.8,217,5200],[2,0,0,46.4,15.0,216,4700],[2,0,1,48.6,16.0,230,5800],[2,0,0,47.5,14.2,209,4600],[2,0,1,51.1,16.3,220,6000],[2,0,0,45.2,13.8,215,4750],[2,0,1,45.2,16.4,223,5950],[2,0,0,49.1,14.5,212,4625],[2,0,1,52.5,15.6,221,5450],[2,0,0,47.4,14.6,212,4725],[2,0,1,50.0,15.9,224,5350],[2,0,0,44.9,13.8,212,4750],[2,0,1,50.8,17.3,228,5600],[2,0,0,43.4,14.4,218,4600],[2,0,1,51.3,14.2,218,5300],[2,0,0,47.5,14.0,212,4875],[2,0,1,52.1,17.0,230,5550],[2,0,0,47.5,15.0,218,4950],[2,0,1,52.2,17.1,228,5400],[2,0,0,45.5,14.5,212,4750],[2,0,1,49.5,16.1,224,5650],[2,0,0,44.5,14.7,214,4850],[2,0,1,50.8,15.7,226,5200],[2,0,1,49.4,15.8,216,4925],[2,0,0,46.9,14.6,222,4875],[2,0,0,48.4,14.4,203,4625],[2,0,1,51.1,16.5,225,5250],[2,0,0,48.5,15.0,219,4850],[2,0,1,55.9,17.0,228,5600],[2,0,0,47.2,15.5,215,4975],[2,0,1,49.1,15.0,228,5500],[2,0,1,46.8,16.1,215,5500],[2,0,0,41.7,14.7,210,4700],[2,0,1,53.4,15.8,219,5500],[2,0,0,43.3,14.0,208,4575],[2,0,1,48.1,15.1,209,5500],[2,0,0,50.5,15.2,216,5000],[2,0,1,49.8,15.9,229,5950],[2,0,0,43.5,15.2,213,4650],[2,0,1,51.5,16.3,230,5500],[2,0,0,46.2,14.1,217,4375],[2,0,1,55.1,16.0,230,5850],[2,0,1,48.8,16.2,222,6000],[2,0,0,47.2,13.7,214,4925],[2,0,0,46.8,14.3,215,4850],[2,0,1,50.4,15.7,222,5750],[2,0,0,45.2,14.8,212,5200],[2,0,1,49.9,16.1,213,5400]]; // [species, island, sex, bill_len, bill_depth, flipper, mass]
+  const SP = ['Adelie', 'Chinstrap', 'Gentoo'], IS = ['Biscoe', 'Dream', 'Torgersen'], SX = ['Female', 'Male'];
+  const SPC = ['var(--accent)', 'var(--purple)', 'var(--green)'];
+  const P = RAW.map(r => ({ species: SP[r[0]], island: IS[r[1]], sex: SX[r[2]], bill_length_mm: r[3], bill_depth_mm: r[4], flipper_length_mm: r[5], body_mass_g: r[6] }));
+  const NUM = ['bill_length_mm', 'bill_depth_mm', 'flipper_length_mm', 'body_mass_g'];
+  const UNIT = { bill_length_mm: 'mm', bill_depth_mm: 'mm', flipper_length_mm: 'mm', body_mass_g: 'g' };
+  const sd1 = a => sd(a, 1), var1 = a => variance(a, 1);
+  const col = k => P.map(p => p[k]);
+  const f1 = v => (+v).toFixed(1), f0 = v => Math.round(v).toLocaleString('en');
+  const iqr = a => quantile(a, .75) - quantile(a, .25);
+  const tog = (on, off) => { on.classList.add('sel'); off.classList.remove('sel'); };
+
+  // ---- Demo 1.1 inspect
+  const COLS = ['species', 'island', 'sex', ...NUM];
+  const raw = { bill_length_mm: 2, bill_depth_mm: 2, flipper_length_mm: 2, body_mass_g: 2, sex: 11, species: 0, island: 0 };
+  const b11 = $('#d11Cols');
+  COLS.forEach((c, i) => {
+    const b = document.createElement('button'); b.className = 'btn'; b.textContent = c; b11.appendChild(b);
+    b.onclick = () => {
+      $$('.btn', b11).forEach(x => x.classList.remove('sel')); b.classList.add('sel');
+      let h;
+      if (NUM.includes(c)) {
+        const a = col(c);
+        h = `<b>${c}</b> · numerical, continuous (${UNIT[c]}) · missing in raw file: <b>${raw[c]}</b><br>describe(): mean ${f1(mean(a))} · std ${f1(sd1(a))} · min ${f1(Math.min(...a))} · median ${f1(median(a))} · max ${f1(Math.max(...a))}`;
+      } else {
+        const cnt = {}; col(c).forEach(v => cnt[v] = (cnt[v] || 0) + 1);
+        h = `<b>${c}</b> · categorical, nominal (no order) · missing in raw file: <b>${raw[c]}</b><br>value_counts(): ${Object.entries(cnt).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(' · ')}`;
+      }
+      $('#d11Out').innerHTML = h + '<br><span class="small">Counts here are for the 333 complete rows; the raw file has 344.</span>';
+    };
+    if (i === 0) b.click();
+  });
+
+  // ---- Demo 1.2 outlier
+  const M = col('body_mass_g');
+  const base = { mean: mean(M), median: median(M), sd: sd1(M), iqr: iqr(M) };
+  slide('d12V', v => {
+    const a = [...M, v];
+    const s = { mean: mean(a), median: median(a), sd: sd1(a), iqr: iqr(a) };
+    const ch = k => { const d = s[k] - base[k]; return `${d >= 0 ? '+' : ''}${f0(d)} g`; };
+    $('#d12K').innerHTML = kpi('mean', f0(s.mean) + ' g', ch('mean')) + kpi('median', f0(s.median) + ' g', ch('median')) + kpi('std', f0(s.sd) + ' g', ch('sd')) + kpi('IQR', f0(s.iqr) + ' g', ch('iqr'));
+    $('#d12Out').innerHTML = v > 7000 ? `One impossible penguin of ${f0(v)} g moves the <b>mean by ${f0(s.mean - base.mean)} g</b> and the <b>SD by ${f0(s.sd - base.sd)} g</b>; median and IQR barely move. That is what <i>robust</i> means.` : 'A plausible value changes almost nothing. Now drag the slider to a typing error such as 50,000 g.';
+  }, f0)();
+
+  // ---- Demo 1.3 histogram
+  let bySp = false;
+  function d13() {
+    const bins = +$('#d13B').value, a = col('bill_length_mm'), lo = 32, hi = 60, w = (hi - lo) / bins;
+    const cnt = s => { const c = new Array(bins).fill(0); P.forEach(p => { if (s === null || p.species === s) c[Math.min(bins - 1, Math.floor((p.bill_length_mm - lo) / w))]++; }); return c; };
+    const series = bySp ? SP.map(s => cnt(s)) : [cnt(null)];
+    const ymax = Math.max(...(bySp ? series[0].map((_, i) => series.reduce((t, c) => t + c[i], 0)) : series[0])) * 1.1;
+    const p = new Plot('#d13Plot', { h: 280, x: [lo, hi], y: [0, ymax], xlabel: 'bill length (mm)', ylabel: 'count' });
+    const stack = new Array(bins).fill(0);
+    series.forEach((c, k) => c.forEach((v, i) => {
+      if (!v) return; const x0 = lo + i * w;
+      const yb = p.sy(stack[i]), yt = p.sy(stack[i] + v);
+      p.add('rect', { x: p.sx(x0) + 1, y: yt, width: Math.max(0, p.sx(x0 + w) - p.sx(x0) - 2), height: yb - yt, rx: 2, style: `fill:${bySp ? SPC[k] : 'var(--blue)'};opacity:.85` }, p.layer);
+      stack[i] += v;
+    }));
+    legend('#d13L', bySp ? SP.map((s, i) => [SPC[i], s]) : [['var(--blue)', 'all 333 penguins']]);
+    $('#d13Out').innerHTML = bySp ? 'Adelie have short bills (≈ 39 mm), Chinstrap and Gentoo long ones (≈ 47–49 mm). The two peaks are <b>two groups mixed together</b>, not one strange distribution.' : 'Two peaks (bimodal). Is this one population with an odd shape — or a mixture of groups? Click <b>Colour by species</b>.';
+  }
+  slide('d13B', d13);
+  $('#d13All').onclick = () => { bySp = false; tog($('#d13All'), $('#d13Sp')); d13(); };
+  $('#d13Sp').onclick = () => { bySp = true; tog($('#d13Sp'), $('#d13All')); d13(); };
+  d13();
+
+  // ---- Demo 1.4 normal model vs data (Gentoo mass)
+  const G = P.filter(p => p.species === 'Gentoo').map(p => p.body_mass_g);
+  const gm = mean(G), gs = sd1(G);
+  slide('d14T', t => {
+    const lo = 3800, hi = 6500, bins = 20, w = (hi - lo) / bins, c = new Array(bins).fill(0);
+    G.forEach(v => c[Math.min(bins - 1, Math.floor((v - lo) / w))]++);
+    const dens = c.map(v => v / (G.length * w));
+    const p = new Plot('#d14Plot', { h: 260, x: [lo, hi], y: [0, Math.max(...dens, normPDF(gm, gm, gs)) * 1.15], xlabel: 'Gentoo body mass (g)', ylabel: 'density', yfmt: () => '' });
+    dens.forEach((d, i) => p.bar(lo + i * w, lo + (i + 1) * w, d, { color: (lo + i * w) >= t ? 'var(--accent)' : 'var(--blue)', opacity: .55 }));
+    const xs = range(lo, hi, (hi - lo) / 200), ys = xs.map(x => normPDF(x, gm, gs));
+    p.area(xs.filter(x => x >= t), xs.filter(x => x >= t).map(x => normPDF(x, gm, gs)), { color: 'var(--accent)', opacity: .25 });
+    p.path(xs, ys, { color: 'var(--green)', width: 2.5 }); p.vline(t, { color: 'var(--accent)', dash: '5 4', label: `${t} g` });
+    const pm = 1 - normCDF(t, gm, gs), pd = G.filter(v => v > t).length / G.length;
+    $('#d14K').innerHTML = kpi('normal model', (100 * pm).toFixed(1) + ' %', '1 − norm.cdf(t, μ, σ)') + kpi('data', (100 * pd).toFixed(1) + ' %', '(g > t).mean()') + kpi('difference', ((pd - pm) * 100).toFixed(1) + ' pts', Math.abs(pd - pm) < .04 ? 'model is good enough' : 'model misses the tail');
+  }, v => v)();
+
+  // ---- Demo 1.5 random vs stratified
+  let seed = 7;
+  function d15() {
+    const R = rng(seed++), n = 30;
+    const pick = (arr, k) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, k); };
+    const srs = pick(P, n);
+    const strat = SP.flatMap(s => pick(P.filter(p => p.species === s), Math.round(n * P.filter(p => p.species === s).length / P.length)));
+    const share = (a, s) => a.filter(p => p.species === s).length / a.length;
+    const rows = [['population', P], ['random', srs], ['stratified', strat]];
+    const p = new Plot('#d15Plot', { h: 230, x: [0, 1], y: [0, 3], yticks: [], xlabel: 'share of the sample', xfmt: v => Math.round(v * 100) + '%', m: { l: 90, r: 14, t: 10, b: 40 } });
+    rows.forEach(([name, a], k) => {
+      let x = 0; const y = 2.5 - k;
+      SP.forEach((s, i) => { const v = share(a, s); p.add('rect', { x: p.sx(x), y: p.sy(y + .35), width: p.sx(x + v) - p.sx(x), height: p.sy(y - .35) - p.sy(y + .35), style: `fill:${SPC[i]};opacity:.85` }, p.layer); if (v > .07) p.text(x + v / 2, y, Math.round(v * 100) + '%', { dy: 4, color: '#fff' }); x += v; });
+      p.add('text', { x: 84, y: p.sy(y) + 4, 'text-anchor': 'end', class: 'pt', style: 'fill:var(--ink);font-size:12px;font-weight:600', text: name });
+    });
+    legend('#d15L', SP.map((s, i) => [SPC[i], s]));
+    const err = Math.max(...SP.map(s => Math.abs(share(srs, s) - share(P, s))));
+    $('#d15Out').innerHTML = `The random sample is off by up to <b>${Math.round(err * 100)} percentage points</b> for one species. The stratified sample matches the population shares by design. Draw again — the random sample changes every time.`;
+  }
+  $('#d15Go').onclick = d15; d15();
+
+  // ---- Demo 1.6 CI per species
+  let sp16 = 'Gentoo', v16 = 'body_mass_g';
+  const mk = (sel, items, get, set) => { const box = $(sel); items.forEach(it => { const b = document.createElement('button'); b.className = 'btn' + (it === get() ? ' sel' : ''); b.textContent = it; b.onclick = () => { $$('.btn', box).forEach(x => x.classList.remove('sel')); b.classList.add('sel'); set(it); }; box.appendChild(b); }); };
+  function d16() {
+    const conf = +$('#d16C').value / 100;
+    const rows = SP.map(s => { const a = P.filter(p => p.species === s).map(p => p[v16]); const m = mean(a), se = sd1(a) / Math.sqrt(a.length), tc = tCrit(conf, a.length - 1); return { s, n: a.length, m, sdv: sd1(a), lo: m - tc * se, hi: m + tc * se }; });
+    const lo = Math.min(...rows.map(r => r.lo)), hi = Math.max(...rows.map(r => r.hi)), pad = (hi - lo) * .08;
+    const p = new Plot('#d16Plot', { h: 200, x: [lo - pad, hi + pad], y: [0, 3], yticks: [], xlabel: `${v16} (${UNIT[v16]})`, m: { l: 90, r: 14, t: 10, b: 40 } });
+    rows.forEach((r, k) => { const y = 2.5 - k, on = r.s === sp16; p.seg(r.lo, y, r.hi, y, { color: SPC[k], width: on ? 6 : 3 }); p.dot(r.m, y, { color: SPC[k], r: on ? 6 : 4 }); p.add('text', { x: 84, y: p.sy(y) + 4, 'text-anchor': 'end', class: 'pt', style: `fill:var(--ink);font-size:12px;font-weight:${on ? 800 : 500}`, text: r.s }); });
+    const r = rows.find(x => x.s === sp16);
+    $('#d16Out').innerHTML = `<b>${sp16}</b>: n = ${r.n}, mean = ${f1(r.m)}, s = ${f1(r.sdv)} → ${Math.round(conf * 100)} % CI = [${f1(r.lo)}, ${f1(r.hi)}] ${UNIT[v16]}, width ${f1(r.hi - r.lo)}.<br><span class="small">Wider interval ← larger s, smaller n, or higher confidence level.</span>`;
+  }
+  mk('#d16Sp', SP, () => sp16, v => { sp16 = v; d16(); });
+  mk('#d16Var', NUM, () => v16, v => { v16 = v; d16(); });
+  slide('d16C', d16)();
+
+  // ---- Demo 1.7 Welch t-test
+  let v17 = 'body_mass_g', g17 = 'Male vs Female';
+  const GR = { 'Male vs Female': [p => p.sex === 'Male', p => p.sex === 'Female', 'Male', 'Female'], 'Adelie vs Chinstrap': [p => p.species === 'Adelie', p => p.species === 'Chinstrap', 'Adelie', 'Chinstrap'], 'Adelie: Dream vs Torgersen': [p => p.species === 'Adelie' && p.island === 'Dream', p => p.species === 'Adelie' && p.island === 'Torgersen', 'Dream', 'Torgersen'], 'Gentoo vs Chinstrap': [p => p.species === 'Gentoo', p => p.species === 'Chinstrap', 'Gentoo', 'Chinstrap'] };
+  function d17() {
+    const [fa, fb, la, lb] = GR[g17];
+    const a = P.filter(fa).map(p => p[v17]), b = P.filter(fb).map(p => p[v17]);
+    const va = var1(a) / a.length, vb = var1(b) / b.length;
+    const t = (mean(a) - mean(b)) / Math.sqrt(va + vb);
+    const dfw = (va + vb) ** 2 / (va ** 2 / (a.length - 1) + vb ** 2 / (b.length - 1));
+    const pv = tTwoSided(Math.abs(t), dfw);
+    const all = [...a, ...b], lo = Math.min(...all), hi = Math.max(...all), pad = (hi - lo) * .05;
+    const p = new Plot('#d17Plot', { h: 200, x: [lo - pad, hi + pad], y: [0, 2], yticks: [], xlabel: `${v17} (${UNIT[v17]})`, m: { l: 90, r: 14, t: 10, b: 40 } });
+    const R = rng(3);
+    [[a, la, 1.5, 'var(--blue)'], [b, lb, .5, 'var(--accent)']].forEach(([arr, l, y, c]) => {
+      arr.forEach(v => p.dot(v, y + (R() - .5) * .5, { color: c, r: 3, opacity: .5, sw: 0 }));
+      p.seg(mean(arr), y - .35, mean(arr), y + .35, { color: 'var(--ink)', width: 3 });
+      p.add('text', { x: 84, y: p.sy(y) + 4, 'text-anchor': 'end', class: 'pt', style: 'fill:var(--ink);font-size:12px;font-weight:600', text: `${l} (n=${arr.length})` });
+    });
+    $('#d17K').innerHTML = kpi(`mean ${la}`, f1(mean(a))) + kpi(`mean ${lb}`, f1(mean(b))) + kpi('Welch t', t.toFixed(2), `df ≈ ${dfw.toFixed(0)}`) + kpi('p-value', pv < 1e-4 ? pv.toExponential(1) : pv.toFixed(4));
+    const o = $('#d17Out'); o.className = 'feedback show ' + (pv < .05 ? 'ok' : 'info');
+    o.innerHTML = pv < .05 ? `p < 0.05 → reject H₀. <b>${la}</b> and <b>${lb}</b> penguins differ in mean ${v17} by about ${f1(Math.abs(mean(a) - mean(b)))} ${UNIT[v17]}.` : `p ≥ 0.05 → no evidence of a difference. This does <b>not</b> prove the two means are equal — only that the data cannot tell them apart.`;
+  }
+  mk('#d17Var', NUM, () => v17, v => { v17 = v; d17(); });
+  mk('#d17Grp', Object.keys(GR), () => g17, v => { g17 = v; d17(); });
+  d17();
+
+  // ---- Demo 1.8 Simpson's paradox
+  let sp18 = false;
+  function d18() {
+    const x = col('bill_length_mm'), y = col('bill_depth_mm');
+    const p = new Plot('#d18Plot', { h: 320, x: [31, 61], y: [12.5, 22], xlabel: 'bill length (mm)', ylabel: 'bill depth (mm)' });
+    const fit = (xs, ys) => { const mx = mean(xs), my = mean(ys); const b = sum(xs.map((v, i) => (v - mx) * (ys[i] - my))) / sum(xs.map(v => (v - mx) ** 2)); return [my - b * mx, b]; };
+    P.forEach(q => p.dot(q.bill_length_mm, q.bill_depth_mm, { color: sp18 ? SPC[SP.indexOf(q.species)] : 'var(--blue)', r: 3.2, opacity: .7, sw: 0 }));
+    const [a0, b0] = fit(x, y); const rAll = pearson(x, y);
+    p.path([31, 61], [a0 + b0 * 31, a0 + b0 * 61], { color: 'var(--ink)', width: 2.5, dash: sp18 ? '6 5' : '' });
+    let txt = `All penguins: r = <b>${rAll.toFixed(2)}</b> → “longer bills are shallower”?`;
+    if (sp18) {
+      txt += '<br>Inside each species: ' + SP.map((s, i) => {
+        const g = P.filter(q => q.species === s), gx = g.map(q => q.bill_length_mm), gy = g.map(q => q.bill_depth_mm);
+        const [c0, c1] = fit(gx, gy), mn = Math.min(...gx), mx = Math.max(...gx);
+        p.path([mn, mx], [c0 + c1 * mn, c0 + c1 * mx], { color: SPC[i], width: 3 });
+        return `${s} r = <b>+${pearson(gx, gy).toFixed(2)}</b>`;
+      }).join(' · ') + '. The sign flips: <b>species</b> was the hidden variable.';
+    }
+    legend('#d18L', sp18 ? [...SP.map((s, i) => [SPC[i], s]), ['var(--ink)', 'overall trend', true]] : [['var(--blue)', 'all penguins'], ['var(--ink)', 'overall trend']]);
+    $('#d18Out').innerHTML = txt;
+  }
+  $('#d18All').onclick = () => { sp18 = false; tog($('#d18All'), $('#d18Sp')); d18(); };
+  $('#d18Sp').onclick = () => { sp18 = true; tog($('#d18Sp'), $('#d18All')); d18(); };
+  d18();
+})();
+
 </script>
 </body></html>

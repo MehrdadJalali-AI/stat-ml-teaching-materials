@@ -27,13 +27,25 @@ Offline: download the `.html` files from the [`interactive/`](interactive/) fold
 
 | Chapter | Folder |
 |---|---|
-| 1 · Statistical Foundations & Inference | `Week_01_Statistical_Foundations_and_Inference/` (`Lecture_Support/`, `Practical_Lab/`) |
+| 1 · Statistical Foundations & Inference | [`chapter1/`](chapter1/) — `demos/`, `labs/lab1.1_know_your_data/`, `labs/lab1.2_sample_to_decision/`, `labs/ex1_individual/` |
 | 2 · Machine Learning Foundations & Regression | `Week_02_Machine_Learning_Foundations_and_Regression/Lecture_Support/` |
 | 3 · Classification, Evaluation & Regularization | `Week_03_Classification_Evaluation_and_Regularization/Lecture_Support/` |
 | 4 · Unsupervised Learning, Time Series & Reporting | `Week_04_Unsupervised_Learning_Time_Series_and_Reporting/Lecture_Support/` |
 | Interactive study guides | `interactive/` |
 
-Datasets used by the notebooks are in `data/`.
+Datasets: Chapter 1 uses [`Datasets/`](Datasets/) (penguins, diabetes, tips); Chapters 2–4 still use `data/`. The previous Week 1 notebooks are kept in [`archive/`](archive/).
+
+## How each chapter runs
+
+Every chapter has **two theory sessions** (lecture + short in-class activities, theory slides on Moodle) and **two practical sessions** (lecturer demo → *Your turn* → group lab → Moodle upload).
+
+| Chapter 1 work | Who | Submit on Moodle |
+|---|---|---|
+| [Lab 1.1 · Know Your Data](chapter1/labs/lab1.1_know_your_data/) | group 3–5 | `Lab1.1_Group<Nr>.zip` |
+| [Lab 1.2 · From Sample to Decision](chapter1/labs/lab1.2_sample_to_decision/) | group 3–5 | `Lab1.2_Group<Nr>.zip` |
+| [Exercise 1 · One Question, One Test](chapter1/labs/ex1_individual/) | individual | `Ex1_<Lastname>_<StudentID>.ipynb` + HTML/PDF |
+
+All work is submitted **on Moodle as files**; a GitHub link alone is not a submission.
 
 ## Chapter 1 Learning Outcomes
 
