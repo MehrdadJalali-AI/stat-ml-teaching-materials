@@ -11,6 +11,11 @@
 | `titanic.csv` | 891 × 15 | Chapter 3 · lecturer demos 3.1–3.8 | Titanic passenger list, via the `seaborn-data` repository |
 | `customer_churn.csv` | 1 500 × 10 | Chapter 3 · group labs 3.1 and 3.2 | synthetic teaching data (telecom churn, ~25 % positive, a few gaps) |
 | `breast_cancer.csv` | 569 × 31 | Chapter 3 · Individual Exercise 3 | Breast Cancer Wisconsin (Diagnostic), Wolberg et al. (1995); distributed with scikit-learn |
+| `wine.csv` | 178 × 14 | Chapter 4 · demos 4.1–4.4 | UCI Wine data (Forina et al.); distributed with scikit-learn |
+| `air_passengers.csv` | 144 × 2 | Chapter 4 · demos 4.5–4.8 | Box & Jenkins airline passengers 1949–1960, via the `seaborn-data` repository (`flights`) |
+| `customers.csv` | 600 × 8 | Chapter 4 · group lab 4.1 | synthetic teaching data (retail customers, no labels) |
+| `energy_demand.csv` | 120 × 3 | Chapter 4 · group lab 4.2 | synthetic teaching data (monthly city electricity demand 2016–2025) |
+| `shop_sales.csv` | 96 × 3 | Chapter 4 · Individual Exercise 4 | synthetic teaching data (monthly online-shop sales 2018–2025) |
 
 ## diabetes.csv — columns
 
@@ -49,5 +54,14 @@
 
 ## breast_cancer.csv — columns
 `diagnosis` (target: malignant / benign) · 30 measurements of the cell nuclei: mean, standard error and worst value of radius, texture, perimeter, area, smoothness, compactness, concavity, concave points, symmetry and fractal dimension.
+
+## wine.csv — columns
+13 chemical measurements (alcohol, malic_acid, ash, alcalinity_of_ash, magnesium, total_phenols, flavanoids, nonflavanoid_phenols, proanthocyanins, color_intensity, hue, od280_od315_of_diluted_wines, proline) · `cultivar` (A/B/C — hidden from the clustering, used only to check it).
+
+## air_passengers.csv · energy_demand.csv · shop_sales.csv — columns
+`month` (YYYY-MM) plus `passengers` (thousands) · `demand_mwh`, `avg_temp_c` · `sales_k_eur`, `marketing_k_eur`.
+
+## customers.csv — columns
+`customer_id` (identifier) · `age` · `income_k` (k€, 7 missing) · `visits_per_month` · `online_share` (0–1) · `avg_basket_eur` · `days_since_last_purchase` · `annual_spend_eur`.
 
 Every notebook loads these files with `load("<name>.csv")`: it finds this folder from anywhere inside the repository, and on Google Colab it reads the file directly from GitHub.

@@ -40,9 +40,17 @@ Interactive study guide: [Chapter 2](https://mehrdadjalali-ai.github.io/stat-ml-
 
 Interactive study guide: [Chapter 3](https://mehrdadjalali-ai.github.io/stat-ml-teaching-materials/interactive/Chapter3_Classification_Evaluation.html)
 
-## Chapter 4
+## Chapter 4 · Unsupervised Learning, Time Series & Reporting
 
-Chapter 4 is being reworked in the same format. Until then its notebooks stay in `Week_04_…/` (data in `data/week4`). Study guide: [Chapter 4](https://mehrdadjalali-ai.github.io/stat-ml-teaching-materials/interactive/Chapter4_Unsupervised_TimeSeries_Reporting.html)
+| Session | Notebook | Who | File | Colab |
+|---|---|---|---|---|
+| S3 | Demos 4.1–4.4 · Clustering and PCA | lecturer + Your turn | [`C4_S3_Demos_Clustering.ipynb`](chapter4/demos/C4_S3_Demos_Clustering.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter4/demos/C4_S3_Demos_Clustering.ipynb) |
+| S3 | Lab 4.1 · Customer Segmentation | group 3–5 | [`Lab4.1_CustomerSegments.ipynb`](chapter4/labs/lab4.1_customer_segments/Lab4.1_CustomerSegments.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter4/labs/lab4.1_customer_segments/Lab4.1_CustomerSegments.ipynb) |
+| S4 | Demos 4.5–4.8 · Time series and reporting | lecturer + Your turn | [`C4_S4_Demos_TimeSeries.ipynb`](chapter4/demos/C4_S4_Demos_TimeSeries.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter4/demos/C4_S4_Demos_TimeSeries.ipynb) |
+| S4 | Lab 4.2 · Energy Forecast | group 3–5 | [`Lab4.2_EnergyForecast.ipynb`](chapter4/labs/lab4.2_energy_forecast/Lab4.2_EnergyForecast.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter4/labs/lab4.2_energy_forecast/Lab4.2_EnergyForecast.ipynb) |
+| S4 | Exercise 4 · Shop Sales + Report | individual | [`Ex4_ShopSales.ipynb`](chapter4/labs/ex4_individual/Ex4_ShopSales.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter4/labs/ex4_individual/Ex4_ShopSales.ipynb) |
+
+Interactive study guide: [Chapter 4](https://mehrdadjalali-ai.github.io/stat-ml-teaching-materials/interactive/Chapter4_Unsupervised_TimeSeries_Reporting.html)
 
 ## How to work with a notebook
 

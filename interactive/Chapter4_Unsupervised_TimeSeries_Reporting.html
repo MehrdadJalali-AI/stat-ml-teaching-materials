@@ -421,12 +421,135 @@ pipeline = joblib.load("models/model.joblib")  # reload & predict</code></pre></
   <div class="widget"><div class="wtitle">Final-project report checklist</div><div id="chkBox"></div><div class="meter"><div id="chkBar" style="width:0"></div></div><p class="small" id="chkTxt"></p></div>
 </section>
 
+<section class="chap" id="practice" data-title="How the practical sessions work">
+  <div class="sec-head"><div><div class="secnum">Practical · Sessions 3 &amp; 4</div><h2>How the practical sessions work</h2></div></div>
+  <p>Chapter 4 has <b>four sessions of 3 hours</b>: two theory sessions and two practical sessions in Python.</p>
+  <div class="flow">
+    <div class="step on"><small>Lecturer</small><b>1 · Demo</b>Live code, every line explained.</div><span class="arrow">→</span>
+    <div class="step"><small>You, alone</small><b>2 · Your turn</b>5–10 min on the same idea.</div><span class="arrow">→</span>
+    <div class="step"><small>Your group</small><b>3 · Lab</b>3–5 students, ~60 min in class.</div><span class="arrow">→</span>
+    <div class="step"><small>Everyone</small><b>4 · Moodle</b>Upload the files.</div>
+  </div>
+  <div class="tablewrap"><table><tr><th>Session</th><th>Demos</th><th>Graded work</th><th>Who</th><th>Upload on Moodle</th></tr>
+    <tr><td><b>3</b> · Clustering + PCA (wine)</td><td><a href="#demo41">4.1</a> · <a href="#demo42">4.2</a> · <a href="#demo43">4.3</a> · <a href="#demo44">4.4</a></td><td><a href="#lab41">Lab 4.1 · Customer Segmentation</a></td><td><span class="tag green">group 3–5</span></td><td><code>Lab4.1_Group&lt;Nr&gt;.zip</code></td></tr>
+    <tr><td><b>4</b> · Time series (air passengers)</td><td><a href="#demo45">4.5</a> · <a href="#demo46">4.6</a> · <a href="#demo47">4.7</a> · <a href="#demo48">4.8</a></td><td><a href="#lab42">Lab 4.2 · Energy Forecast</a></td><td><span class="tag green">group 3–5</span></td><td><code>Lab4.2_Group&lt;Nr&gt;.zip</code></td></tr>
+    <tr><td>at home</td><td>—</td><td><a href="#ex4">Individual Exercise 4 · Shop Sales + Report</a></td><td><span class="tag blue">individual</span></td><td><code>Ex4_&lt;Lastname&gt;_&lt;StudentID&gt;.ipynb</code> + HTML/PDF</td></tr>
+  </table></div>
+  <div class="callout"><b>Moodle is the only place that counts.</b>Upload every lab and exercise as files. A GitHub link alone is not a submission.</div>
+</section>
+
+<section class="chap" id="demo41" data-title="Demo 4.1 · Scale">
+  <div class="sec-head"><div><div class="secnum">Session 3 · Demo 4.1</div><h2>Look, then scale</h2></div></div>
+  <pre><code data-hl="py">X = df.drop(columns="cultivar")        # the algorithm never sees the variety
+Xs = StandardScaler().fit_transform(X)  # proline (SD 315) would otherwise decide every distance</code></pre>
+  <div class="callout green"><b>🟠 Your turn 4.1 (5 min) — Which feature would dominate distances without scaling? Why is there no train/test split in clustering?</b></div>
+  <div class="btnrow"><a class="btn primary" target="_blank" rel="noopener" href="https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter4/demos/C4_S3_Demos_Clustering.ipynb">▶ Open the Session 3 demos in Colab</a></div>
+</section>
+
+<section class="chap" id="demo42" data-title="Demo 4.2 · k-means & k">
+  <div class="sec-head"><div><div class="secnum">Session 3 · Demo 4.2</div><h2>k-means: choose k with elbow and silhouette</h2></div></div>
+  <pre><code data-hl="py">for k in range(2, 9):
+    km = KMeans(n_clusters=k, n_init=10, random_state=42).fit(Xs)
+    inertia.append(km.inertia_); sil.append(silhouette_score(Xs, km.labels_))</code></pre>
+  <div class="widget"><div class="wtitle">Wine results from the demo notebook</div>
+    <div class="ctrls"><label><b>k <span id="d42v">3</span></b><input type="range" id="d42" min="2" max="8" value="3"></label></div>
+    <div class="feedback show info" id="d42Out"></div></div>
+  <div class="widget"><div class="wtitle">Silhouette of one point: s = (b − a) / max(a, b)</div>
+    <div class="ctrls"><label><b>a = mean distance to own cluster <span id="sav">1.0</span></b><input type="range" id="sa" min="0.1" max="5" step="0.1" value="1"></label><label><b>b = mean distance to nearest other cluster <span id="sbv">3.0</span></b><input type="range" id="sb" min="0.1" max="5" step="0.1" value="3"></label></div>
+    <div class="feedback show info" id="sOut"></div></div>
+  <div class="callout green"><b>🟠 Your turn 4.2 (5 min)</b>Which k do elbow and silhouette suggest? How many wines land in a cluster dominated by another variety (crosstab)?</div>
+  <p class="small">Step through k-means yourself in <a href="#kmeans">k-means</a>.</p>
+</section>
+
+<section class="chap" id="demo43" data-title="Demo 4.3 · PCA">
+  <div class="sec-head"><div><div class="secnum">Session 3 · Demo 4.3</div><h2>PCA: 13 features → 2 pictures</h2></div></div>
+  <pre><code data-hl="py">pca = PCA().fit(Xs); pca.explained_variance_ratio_[:5]   # 0.362 0.192 0.111 0.071 0.066
+P = PCA(n_components=2).fit_transform(Xs)                 # PC1 + PC2 = 55 %</code></pre>
+  <div class="widget"><div class="wtitle">How many components do you keep?</div>
+    <div class="ctrls"><label><b>components <span id="d43v">2</span></b><input type="range" id="d43" min="1" max="13" value="2"></label></div>
+    <div class="feedback show info" id="d43Out"></div></div>
+  <div class="callout green"><b>🟠 Your turn 4.3 (5 min)</b>How many components for 80 % of the variance? Which features load most on PC1?</div>
+</section>
+
+<section class="chap" id="demo44" data-title="Demo 4.4 · DBSCAN & profiles">
+  <div class="sec-head"><div><div class="secnum">Session 3 · Demo 4.4</div><h2>DBSCAN, outliers and cluster profiles</h2></div></div>
+  <pre><code data-hl="py">DBSCAN(eps=0.2, min_samples=5).fit_predict(Xm)     # moons: 2 clusters + 4 noise points
+df.groupby("cluster")[["alcohol", "flavanoids", "color_intensity", "proline", "hue"]].mean()</code></pre>
+  <div class="tablewrap"><table><tr><th>cluster</th><th>alcohol</th><th>flavanoids</th><th>colour</th><th>proline</th><th>hue</th><th>n</th><th>a name?</th></tr>
+  <tr><td>0</td><td>12.25</td><td>2.05</td><td>2.97</td><td>510</td><td>1.06</td><td>65</td><td>light &amp; pale</td></tr>
+  <tr><td>1</td><td>13.13</td><td>0.82</td><td>7.23</td><td>619</td><td>0.69</td><td>51</td><td>dark &amp; low phenols</td></tr>
+  <tr><td>2</td><td>13.68</td><td>3.00</td><td>5.45</td><td>1 100</td><td>1.07</td><td>62</td><td>strong &amp; phenolic</td></tr></table></div>
+  <div class="callout green"><b>🟠 Your turn 4.4 (8 min)</b>Name the clusters. Run DBSCAN on the scaled wines — choose eps from a 5-NN distance plot.</div>
+  <p class="small">Try eps and min_samples live in <a href="#dbscan">DBSCAN</a>.</p>
+</section>
+
+<section class="chap" id="demo45" data-title="Demo 4.5 · Decompose">
+  <div class="sec-head"><div><div class="secnum">Session 4 · Demo 4.5</div><h2>Plot and decompose the air-passenger series</h2></div></div>
+  <pre><code data-hl="py">dec = seasonal_decompose(y, model="multiplicative", period=12)
+dec.seasonal[:12]     # 0.91 0.88 1.01 0.98 0.98 1.11 1.23 1.22 1.06 0.92 0.80 0.90</code></pre>
+  <div class="callout green"><b>🟠 Your turn 4.5 (5 min) — Which month is the peak and by how much? Why multiplicative?</b></div>
+  <div class="btnrow"><a class="btn primary" target="_blank" rel="noopener" href="https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter4/demos/C4_S4_Demos_TimeSeries.ipynb">▶ Open the Session 4 demos in Colab</a></div>
+</section>
+
+<section class="chap" id="demo46" data-title="Demo 4.6 · Stationarity">
+  <div class="sec-head"><div><div class="secnum">Session 4 · Demo 4.6</div><h2>Stationarity, differencing, autocorrelation</h2></div></div>
+  <pre><code data-hl="py">adfuller(y)[1]                                   # 0.992 → not stationary
+adfuller(np.log(y).diff().dropna())[1]           # 0.071 → borderline
+adfuller(np.log(y).diff().diff(12).dropna())[1]  # 0.000 → stationary</code></pre>
+  <div class="callout green"><b>🟠 Your turn 4.6 (5 min)</b>What is the null hypothesis of the ADF test? Why are there ACF peaks at lags 12 and 24?</div>
+  <p class="small">More in <a href="#stat">Stationarity</a>.</p>
+</section>
+
+<section class="chap" id="demo47" data-title="Demo 4.7 · Time split & baselines">
+  <div class="sec-head"><div><div class="secnum">Session 4 · Demo 4.7</div><h2>Move the forecast origin — baselines on the real series</h2></div></div>
+  <pre><code data-hl="py">train, test = y[:-24], y[-24:]           # never shuffle
+snaive = same month one year earlier       # the bar every model must beat</code></pre>
+  <div class="widget"><div class="wtitle">Air passengers: naive vs seasonal naive for a 12-month horizon</div>
+    <div class="ctrls"><label><b>Last training month <span id="d47v"></span></b><input type="range" id="d47" min="36" max="132" value="108"></label></div>
+    <div id="d47Plot"></div><div class="feedback show info" id="d47Out"></div></div>
+  <div class="callout green"><b>🟠 Your turn 4.7 (5 min)</b>Which baseline wins and why? What goes wrong with a shuffled split?</div>
+</section>
+
+<section class="chap" id="demo48" data-title="Demo 4.8 · Models & report">
+  <div class="sec-head"><div><div class="secnum">Session 4 · Demo 4.8</div><h2>Holt-Winters, SARIMA — and a reproducible report</h2></div></div>
+  <pre><code data-hl="py">ExponentialSmoothing(train, trend="add", seasonal="mul", seasonal_periods=12).fit().forecast(24)   # MAPE 6.4 %
+SARIMAX(np.log(train), order=(1, 1, 1), seasonal_order=(0, 1, 1, 12)).fit()                     # MAPE 7.8 %
+print(sys.version, pd.__version__, statsmodels.__version__)   # record what produced the numbers</code></pre>
+  <div class="tablewrap"><table><tr><th>model</th><th>MAE</th><th>RMSE</th><th>MAPE</th></tr><tr><td>mean</td><td>206.3</td><td>219.4</td><td>44.2 %</td></tr><tr><td>naive</td><td>115.2</td><td>137.3</td><td>23.6 %</td></tr><tr><td>seasonal naive</td><td>71.2</td><td>77.0</td><td>15.5 %</td></tr><tr><td><b>Holt-Winters</b></td><td><b>29.0</b></td><td><b>32.5</b></td><td><b>6.4 %</b></td></tr><tr><td>SARIMA(1,1,1)(0,1,1)₁₂ on log</td><td>36.3</td><td>40.0</td><td>7.8 %</td></tr></table></div>
+  <div class="callout green"><b>🟠 Your turn 4.8 (8 min)</b>Refit Holt-Winters on all data, forecast 1961, and write two report sentences (peak, trust).</div>
+  <p class="small">Model overview in <a href="#models">Forecasting models</a>; checklist in <a href="#report">Reporting</a>.</p>
+</section>
+
+<section class="chap" id="lab41" data-title="Lab 4.1 · Customer segments">
+  <div class="sec-head"><div><div class="secnum">Session 3 · Group lab</div><h2>Lab 4.1 · Customer Segmentation: Find, Name and Use the Groups</h2></div></div>
+  <p>Data: <code>customers.csv</code> — 600 customers, 7 features, no labels. Groups of 3–5, ~65 min in class.</p>
+  <div class="tablewrap"><table><tr><th>Task</th><th>What you do</th><th>Results row</th></tr><tr><td>1</td><td>Explore: describe, missing values, spend histogram</td><td>1</td></tr><tr><td>2</td><td>Prepare: impute, log(spend), scale</td><td>2</td></tr><tr><td>3</td><td>Choose k: elbow + silhouette</td><td>3</td></tr><tr><td>4</td><td>Fit, profile and name the segments</td><td>4</td></tr><tr><td>5</td><td>PCA picture</td><td>5</td></tr><tr><td>6</td><td>Unusual customers with DBSCAN</td><td>6</td></tr><tr><td>7</td><td>One marketing action per segment</td><td>7</td></tr></table></div>
+  <div class="callout"><b>Submit on Moodle:</b> <code>Lab4.1_Group&lt;Nr&gt;.zip = notebook + Lab4.1_Results.pdf</code></div>
+  <div class="btnrow"><a class="btn primary" target="_blank" rel="noopener" href="https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter4/labs/lab4.1_customer_segments/Lab4.1_CustomerSegments.ipynb">▶ Open the notebook in Colab</a></div>
+</section>
+
+<section class="chap" id="lab42" data-title="Lab 4.2 · Energy forecast">
+  <div class="sec-head"><div><div class="secnum">Session 4 · Group lab</div><h2>Lab 4.2 · Forecast Next Year’s Electricity Demand — Reproducibly</h2></div></div>
+  <p>Data: <code>energy_demand.csv</code> — 120 months of a city utility (2016–2025). Test = 2025.</p>
+  <div class="tablewrap"><table><tr><th>Task</th><th>What you do</th><th>Results row</th></tr><tr><td>1</td><td>Plot: trend, season, unusual periods</td><td>1</td></tr><tr><td>2</td><td>Decompose</td><td>2</td></tr><tr><td>3</td><td>Stationarity (ADF)</td><td>3</td></tr><tr><td>4</td><td>Time split and baselines</td><td>4</td></tr><tr><td>5</td><td>Holt-Winters and SARIMA</td><td>5</td></tr><tr><td>6</td><td>Forecast 2026</td><td>6</td></tr><tr><td>7</td><td>Reproducible mini-report</td><td>7</td></tr></table></div>
+  <div class="callout"><b>Submit on Moodle:</b> <code>Lab4.2_Group&lt;Nr&gt;.zip = notebook + Lab4.2_Results.pdf</code></div>
+  <div class="btnrow"><a class="btn primary" target="_blank" rel="noopener" href="https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter4/labs/lab4.2_energy_forecast/Lab4.2_EnergyForecast.ipynb">▶ Open the notebook in Colab</a></div>
+</section>
+
+<section class="chap" id="ex4" data-title="Exercise 4 · Shop sales">
+  <div class="sec-head"><div><div class="secnum">Individual exercise</div><h2>Individual Exercise 4 · Forecast Online-Shop Sales and Report</h2></div></div>
+  <p>Data: <code>shop_sales.csv</code> — 96 months (2018–2025). Graded, work alone. Test = 2025.</p>
+  <div class="tablewrap"><table><tr><th>Task</th><th>What you do</th><th>Results row</th></tr><tr><td>A</td><td>Explore and decompose</td><td>20 %</td></tr><tr><td>B</td><td>Stationarity and split</td><td>20 %</td></tr><tr><td>C</td><td>Baselines and two models</td><td>20 %</td></tr><tr><td>D</td><td>Forecast 2026 with residual check</td><td>20 %</td></tr><tr><td>E</td><td>Reproducible report for the manager</td><td>20 %</td></tr></table></div>
+  <div class="callout"><b>Submit on Moodle:</b> <code>Ex4_&lt;Lastname&gt;_&lt;StudentID&gt;.ipynb + the same notebook as HTML/PDF</code></div>
+  <div class="btnrow"><a class="btn primary" target="_blank" rel="noopener" href="https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter4/labs/ex4_individual/Ex4_ShopSales.ipynb">▶ Open the notebook in Colab</a></div>
+</section>
+
 <section class="chap" id="links" data-title="Notebooks & resources">
   <div class="sec-head"><div><div class="secnum">Section 12</div><h2>Course notebooks &amp; resources</h2></div></div>
   <div class="links">
-    <a href="https://github.com/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/Week_04_Unsupervised_Learning_Time_Series_and_Reporting/Lecture_Support/01_Week4_Day1_Clustering_PCA.ipynb" target="_blank" rel="noopener"><b>Practical 1 · Clustering + PCA</b><span>K-Means, elbow, silhouette, DBSCAN eps, PCA plots, cluster labels as features</span></a>
-    <a href="https://github.com/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/Week_04_Unsupervised_Learning_Time_Series_and_Reporting/Lecture_Support/02_Week4_Day2_Time_Series_Forecasting_Refined.ipynb" target="_blank" rel="noopener"><b>Practical 2 · Time-series forecasting</b><span>Decomposition, differencing, baselines, AR…SARIMA, Prophet, XGBoost, LSTM/GRU, MAE/RMSE/MAPE</span></a>
-    <a href="https://github.com/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/Week_04_Unsupervised_Learning_Time_Series_and_Reporting/Lecture_Support/03_Week4_Day3_Reporting_Reproducibility_Final_Project.ipynb" target="_blank" rel="noopener"><b>Practical 3 · Reporting + reproducibility</b><span>Structure, versions, seeds, metric tables, joblib, drift, report template</span></a>
+    <a href="https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter4/demos/C4_S3_Demos_Clustering.ipynb" target="_blank" rel="noopener"><b>Session 3 · Demos 4.1–4.4 (Colab)</b><span>Scaling, k-means, elbow, silhouette, PCA, DBSCAN</span></a>
+    <a href="https://colab.research.google.com/github/MehrdadJalali-AI/stat-ml-teaching-materials/blob/main/chapter4/demos/C4_S4_Demos_TimeSeries.ipynb" target="_blank" rel="noopener"><b>Session 4 · Demos 4.5–4.8 (Colab)</b><span>Decomposition, ADF, baselines, Holt-Winters, SARIMA, report</span></a>
+    <a href="#lab41"><b>Labs 4.1 &amp; 4.2 + Exercise 4</b><span>Customer segments, energy forecast, shop sales report</span></a>
     <a href="https://www.datacamp.com/tutorial/principal-component-analysis-in-python" target="_blank" rel="noopener"><b>DataCamp · PCA in Python</b><span>Step-by-step tutorial</span></a>
     <a href="https://scikit-learn.org/stable/modules/clustering.html" target="_blank" rel="noopener"><b>scikit-learn · Clustering</b><span>K-Means, DBSCAN and the comparison gallery</span></a>
     <a href="https://www.statsmodels.org/stable/tsa.html" target="_blank" rel="noopener"><b>statsmodels · Time series</b><span>Decomposition, ARIMA, SARIMAX, ADF test</span></a>
@@ -959,5 +1082,35 @@ renderQuiz('#quizBox', [
   { q: 'An advanced model performs almost the same as the seasonal-naive baseline. Best conclusion?', opts: ['Deploy the advanced model anyway', 'The extra complexity is not justified; prefer the simple model or improve features', 'The baseline is wrong', 'Use more epochs'], a: 1, why: 'Baselines guard against unnecessary complexity.' },
   { q: 'Why fix random seeds and record package versions in the final project?', opts: ['To make code faster', 'So others (and you) get the same results when rerunning: reproducibility', 'It is required by Python', 'To prevent drift'], a: 1, why: 'Reproducibility is part of trustworthy reporting.' }
 ]);
+</script>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const IN=[1658.8,1277.9,1175.4,1109.5,1046.0,981.6,935.2], SI=[.259,.285,.260,.202,.237,.204,.157];
+function d42(){const k=+$("d42").value;$("d42v").textContent=k;
+ $("d42Out").innerHTML=`k = ${k}: inertia <b>${IN[k-2]}</b> · silhouette <b>${SI[k-2].toFixed(3)}</b>`+(k==3?" · <b>best silhouette, clear elbow</b>":"");}
+$("d42").oninput=d42; d42();
+function sil(){const a=+$("sa").value,b=+$("sb").value;$("sav").textContent=a.toFixed(1);$("sbv").textContent=b.toFixed(1);const v=(b-a)/Math.max(a,b);
+ $("sOut").innerHTML=`s = (${b.toFixed(1)} − ${a.toFixed(1)}) / ${Math.max(a,b).toFixed(1)} = <b>${v.toFixed(2)}</b> → ${v>0.5?"well placed":v>0?"close to the border":"probably in the wrong cluster"}`;}
+["sa","sb"].forEach(i=>$(i).oninput=sil); sil();
+const EV=[.362,.192,.111,.071,.066,.049,.042,.027,.022,.019,.017,.013,.008];
+function d43(){const n=+$("d43").value;$("d43v").textContent=n;const c=EV.slice(0,n).reduce((a,b)=>a+b,0);
+ $("d43Out").innerHTML=`${n} of 13 components keep <b>${(100*c).toFixed(1)} %</b> of the variance`+(c>=.8?" · <b>≥ 80 %</b>":"");}
+$("d43").oninput=d43; d43();
+const Y=[112, 118, 132, 129, 121, 135, 148, 148, 136, 119, 104, 118, 115, 126, 141, 135, 125, 149, 170, 170, 158, 133, 114, 140, 145, 150, 178, 163, 172, 178, 199, 199, 184, 162, 146, 166, 171, 180, 193, 181, 183, 218, 230, 242, 209, 191, 172, 194, 196, 196, 236, 235, 229, 243, 264, 272, 237, 211, 180, 201, 204, 188, 235, 227, 234, 264, 302, 293, 259, 229, 203, 229, 242, 233, 267, 269, 270, 315, 364, 347, 312, 274, 237, 278, 284, 277, 317, 313, 318, 374, 413, 405, 355, 306, 271, 306, 315, 301, 356, 348, 355, 422, 465, 467, 404, 347, 305, 336, 340, 318, 362, 348, 363, 435, 491, 505, 404, 359, 310, 337, 360, 342, 406, 396, 420, 472, 548, 559, 463, 407, 362, 405, 417, 391, 419, 461, 472, 535, 622, 606, 508, 461, 390, 432];
+function d47(){const o=+$("d47").value,h=12;const d=new Date(1949,o-1,1);$("d47v").textContent=d.toLocaleString("en",{month:"short",year:"numeric"});
+ let mn=0,ms=0;const nv=[],sn=[];for(let i=0;i<h;i++){const t=o+i;if(t>=Y.length)break;const a=Y[t],n=Y[o-1],s=Y[t-12];nv.push(n);sn.push(s);mn+=Math.abs(a-n)/a;ms+=Math.abs(a-s)/a;}
+ const k=nv.length;
+ $("d47Out").innerHTML=`forecast origin: ${$("d47v").textContent} · next ${k} months · MAPE naive <b>${(100*mn/k).toFixed(1)} %</b> · seasonal naive <b>${(100*ms/k).toFixed(1)} %</b>`;
+ const W=640,H=200,max=650,x=i=>20+i*(W-30)/143,y=v=>H-10-v/max*(H-20);
+ let p=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px"><polyline fill="none" stroke="#888" stroke-width="1.5" points="${Y.map((v,i)=>x(i)+","+y(v)).join(" ")}"/>`;
+ p+=`<line x1="${x(o-0.5)}" x2="${x(o-0.5)}" y1="5" y2="${H-5}" stroke="#D9480F" stroke-dasharray="4 3"/>`;
+ p+=`<polyline fill="none" stroke="#1F5FA8" stroke-width="2.5" stroke-dasharray="5 3" points="${sn.map((v,i)=>x(o+i)+","+y(v)).join(" ")}"/>`;
+ p+=`<polyline fill="none" stroke="#2E8B6A" stroke-width="2.5" points="${nv.map((v,i)=>x(o+i)+","+y(v)).join(" ")}"/>`;
+ p+=`<text x="25" y="16" font-size="11" fill="#1F5FA8">— — seasonal naive</text><text x="150" y="16" font-size="11" fill="#2E8B6A">—— naive</text></svg>`;
+ $("d47Plot").innerHTML=p;}
+$("d47").oninput=d47; d47();
+})();
 </script>
 </body></html>
